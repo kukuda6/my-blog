@@ -4,7 +4,7 @@ import ogCover from './assets/images/og-cover.svg';
 
 export const SITE = {
   title: '我的博客',
-  nickname: '你的昵称',
+  nickname: 'W.W',
   description: '记录我做过的项目、学习心得和每天的进步。',
   bio: '一个正在学习前端开发的人，喜欢把学到的东西写下来。',
   avatar,
