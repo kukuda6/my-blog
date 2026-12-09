@@ -1,0 +1,45 @@
+---
+export interface Neighbor {
+  href: string;
+  title: string;
+}
+
+interface Props {
+  prev?: Neighbor | null;
+  next?: Neighbor | null;
+}
+
+const { prev = null, next = null } = Astro.props;
+---
+
+<nav
+  class="mt-12 grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
+  aria-label="上一篇与下一篇"
+>
+  {
+    prev ? (
+      <a
+        href={prev.href}
+        class="rounded-lg border border-border p-4 transition-colors hover:border-accent"
+      >
+        <span class="text-xs text-muted">上一篇</span>
+        <span class="mt-1 block font-medium leading-snug">{prev.title}</span>
+      </a>
+    ) : (
+      <div class="hidden sm:block" />
+    )
+  }
+  {
+    next ? (
+      <a
+        href={next.href}
+        class="rounded-lg border border-border p-4 transition-colors hover:border-accent sm:text-right"
+      >
+        <span class="text-xs text-muted">下一篇</span>
+        <span class="mt-1 block font-medium leading-snug">{next.title}</span>
+      </a>
+    ) : (
+      <div class="hidden sm:block" />
+    )
+  }
+</nav>

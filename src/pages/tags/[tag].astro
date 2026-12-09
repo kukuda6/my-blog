@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NoteItem from '../../components/NoteItem.astro';
+import PostCard from '../../components/PostCard.astro';
+import { collectTags, getNotes, getPosts, type Note, type Post } from '../../utils/content';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  const notes = await getNotes();
+  return collectTags(posts, notes).map(({ tag }) => ({
+    params: { tag },
+    props: {
+      tag,
+      posts: posts.filter((post) => post.data.tags.includes(tag)),
+      notes: notes.filter((note) => note.data.tags.includes(tag)),
+    },
+  }));
+}
+
+interface Props {
+  tag: string;
+  posts: Post[];
+  notes: Note[];
+}
+
+const { tag, posts, notes } = Astro.props;
+const total = posts.length + notes.length;
+---
+
+<BaseLayout title={`标签：${tag}`} description={`与「${tag}」相关的文章和日志，共 ${total} 条。`}>
+  <a href="/tags" class="text-sm text-accent transition-opacity hover:opacity-80">← 全部标签</a>
+
+  <h1 class="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">{tag}</h1>
+  <p class="mt-2 text-muted">共 {total} 条内容。</p>
+
+  {
+    posts.length > 0 && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold">文章（{posts.length}）</h2>
+        <div class="mt-4">
+          {posts.map((post) => (
+            <PostCard post={post} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    notes.length > 0 && (
+      <section class="mt-10">
+        <h2 class="text-lg font-semibold">日志（{notes.length}）</h2>
+        <div class="mt-4 space-y-5 border-l border-border pl-5" data-pagefind-ignore>
+          {notes.map((note) => (
+            <NoteItem note={note} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

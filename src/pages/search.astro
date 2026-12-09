@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="搜索" description="搜索站内的文章、项目和日志。" searchable={false}>
+  <div>
+    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">搜索</h1>
+    <p class="mt-2 text-muted">输入关键词，搜索文章、项目和日志。</p>
+
+    <label class="sr-only" for="search-input">搜索关键词</label>
+    <input
+      id="search-input"
+      type="search"
+      placeholder="例如：深色模式"
+      autocomplete="off"
+      class="mt-6 w-full rounded-md border border-border bg-transparent px-4 py-2.5 text-base text-fg placeholder:text-muted focus:border-accent focus:outline-none"
+    />
+
+    <p id="search-status" class="mt-4 text-sm text-muted" role="status" aria-live="polite"></p>
+
+    <ul id="search-results" class="mt-6 divide-y divide-border"></ul>
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('search-input') as HTMLInputElement;
+  const status = document.getElementById('search-status') as HTMLElement;
+  const list = document.getElementById('search-results') as HTMLUListElement;
+
+  type PagefindResult = {
+    url: string;
+    excerpt: string;
+    meta: { title?: string };
+  };
+
+  type Pagefind = {
+    init: () => Promise<void>;
+    search: (query: string) => Promise<{ results: { data: () => Promise<PagefindResult> }[] }>;
+  };
+
+  let pagefind: Pagefind | null = null;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+
+  async function loadPagefind(): Promise<Pagefind | null> {
+    if (pagefind) return pagefind;
+    try {
+      // 索引由 npm run build 之后生成，开发模式下这个文件还不存在
+      const moduleUrl = '/pagefind/pagefind.js';
+      const mod = (await import(/* @vite-ignore */ moduleUrl)) as Pagefind;
+      await mod.init();
+      pagefind = mod;
+      return pagefind;
+    } catch {
+      return null;
+    }
+  }
+
+  // 只保留 <mark>，其余标签全部丢掉，避免索引内容里的标签被当成 HTML 插入页面
+  function excerptNodes(html: string): HTMLDivElement {
+    const holder = document.createElement('div');
+    holder.innerHTML = html;
+    for (const el of holder.querySelectorAll('*:not(mark)')) {
+      el.replaceWith(...el.childNodes);
+    }
+    return holder;
+  }
+
+  function resultItem(data: PagefindResult): HTMLLIElement {
+    const item = document.createElement('li');
+    item.className = 'py-4';
+
+    const link = document.createElement('a');
+    link.href = data.url;
+    link.className = 'text-base font-medium transition-colors hover:text-accent';
+    link.textContent = data.meta.title ?? data.url;
+
+    const url = document.createElement('p');
+    url.className = 'mt-1 text-xs text-muted';
+    url.textContent = data.url;
+
+    const excerpt = document.createElement('p');
+    excerpt.className = 'mt-2 text-sm leading-relaxed text-muted';
+    excerpt.append(excerptNodes(data.excerpt));
+
+    item.append(link, url, excerpt);
+    return item;
+  }
+
+  function showStatus(text: string) {
+    status.textContent = text;
+  }
+
+  async function runSearch(query: string) {
+    const url = new URL(location.href);
+    if (query) url.searchParams.set('q', query);
+    else url.searchParams.delete('q');
+    history.replaceState(null, '', url);
+
+    if (!query) {
+      list.replaceChildren();
+      showStatus('请输入关键词。');
+      return;
+    }
+
+    const pf = await loadPagefind();
+    if (!pf) {
+      list.replaceChildren();
+      showStatus('搜索索引还没有生成：先运行 npm run build，再用 npm run preview 打开本页。');
+      return;
+    }
+
+    const { results } = await pf.search(query);
+    if (results.length === 0) {
+      list.replaceChildren();
+      showStatus(`没有找到与「${query}」相关的内容。`);
+      return;
+    }
+
+    const data = await Promise.all(results.slice(0, 20).map((result) => result.data()));
+    list.replaceChildren(...data.map(resultItem));
+    showStatus(`找到 ${results.length} 条结果。`);
+  }
+
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    const query = input.value.trim();
+    timer = setTimeout(() => void runSearch(query), 250);
+  });
+
+  const initial = new URLSearchParams(location.search).get('q')?.trim() ?? '';
+  if (initial) input.value = initial;
+  void runSearch(initial);
+  input.focus();
+</script>

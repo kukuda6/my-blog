@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { collectTags, getNotes, getPosts } from '../../utils/content';
+
+const posts = await getPosts();
+const notes = await getNotes();
+const tags = collectTags(posts, notes);
+---
+
+<BaseLayout title="标签" description="按标签浏览文章和日志。">
+  <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">标签</h1>
+  <p class="mt-2 text-muted">共 {tags.length} 个标签，点击查看对应的文章和日志。</p>
+
+  <ul class="mt-8 flex flex-wrap gap-3">
+    {
+      tags.map(({ tag, count }) => (
+        <li>
+          <a
+            href={`/tags/${encodeURIComponent(tag)}`}
+            class="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
+          >
+            {tag}
+            <span class="text-xs">{count}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</BaseLayout>

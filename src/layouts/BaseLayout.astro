@@ -1,0 +1,92 @@
+---
+import { getImage } from 'astro:assets';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE } from '../consts';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: ImageMetadata;
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  /** 设为 false 可以把这个页面整个排除在搜索索引之外 */
+  searchable?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = SITE.ogImage,
+  type = 'website',
+  publishedTime,
+  searchable = true,
+} = Astro.props;
+
+const pageTitle =
+  title === SITE.title ? `${SITE.title} · ${SITE.nickname}` : `${title} | ${SITE.title}`;
+const base = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, base);
+// 社交平台不认 SVG 分享图，所以统一转成 PNG
+const ogImage = new URL((await getImage({ src: image, format: 'png' })).src, base);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.nickname} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    {
+      publishedTime && (
+        <meta property="article:published_time" content={publishedTime.toISOString()} />
+      )
+    }
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {/* 在页面渲染前决定主题，避免刷新时闪烁 */}
+    <script is:inline>
+      (function () {
+        var dark;
+        try {
+          var stored = localStorage.getItem('theme');
+          dark = stored
+            ? stored === 'dark'
+            : window.matchMedia('(prefers-color-scheme: dark)').matches;
+        } catch (e) {
+          dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        }
+        document.documentElement.classList.toggle('dark', dark);
+      })();
+    </script>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <Header />
+    <main
+      class="mx-auto w-full max-w-4xl flex-1 px-5 py-12 sm:px-8 sm:py-16"
+      data-pagefind-body={searchable ? true : undefined}
+    >
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

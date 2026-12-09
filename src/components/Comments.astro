@@ -1,0 +1,66 @@
+---
+// Giscus 评论：四个环境变量都配置了才显示评论区，否则什么都不渲染
+const repo = import.meta.env.PUBLIC_GISCUS_REPO;
+const repoId = import.meta.env.PUBLIC_GISCUS_REPO_ID;
+const category = import.meta.env.PUBLIC_GISCUS_CATEGORY;
+const categoryId = import.meta.env.PUBLIC_GISCUS_CATEGORY_ID;
+
+const enabled = Boolean(repo && repoId && category && categoryId);
+---
+
+{
+  enabled && (
+    <section class="mt-12 border-t border-border pt-8" aria-labelledby="comments-heading">
+      <h2 id="comments-heading" class="text-lg font-semibold">
+        评论
+      </h2>
+      <div
+        id="giscus-container"
+        class="mt-4"
+        data-repo={repo}
+        data-repo-id={repoId}
+        data-category={category}
+        data-category-id={categoryId}
+      />
+
+      <script is:inline>
+        (function () {
+          var container = document.getElementById('giscus-container');
+          if (!container) return;
+
+          var currentTheme = function () {
+            return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+          };
+
+          var script = document.createElement('script');
+          script.src = 'https://giscus.app/client.js';
+          script.async = true;
+          script.crossOrigin = 'anonymous';
+          script.setAttribute('data-repo', container.dataset.repo);
+          script.setAttribute('data-repo-id', container.dataset.repoId);
+          script.setAttribute('data-category', container.dataset.category);
+          script.setAttribute('data-category-id', container.dataset.categoryId);
+          script.setAttribute('data-mapping', 'pathname');
+          script.setAttribute('data-strict', '0');
+          script.setAttribute('data-reactions-enabled', '1');
+          script.setAttribute('data-emit-metadata', '0');
+          script.setAttribute('data-input-position', 'top');
+          script.setAttribute('data-theme', currentTheme());
+          script.setAttribute('data-lang', 'zh-CN');
+          script.setAttribute('data-loading', 'lazy');
+          container.appendChild(script);
+
+          // 切换站点深浅色时，让评论区跟着换主题
+          new MutationObserver(function () {
+            var frame = document.querySelector('iframe.giscus-frame');
+            if (!frame || !frame.contentWindow) return;
+            frame.contentWindow.postMessage(
+              { giscus: { setConfig: { theme: currentTheme() } } },
+              'https://giscus.app'
+            );
+          }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        })();
+      </script>
+    </section>
+  )
+}

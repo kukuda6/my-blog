@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NoteItem from '../components/NoteItem.astro';
+import { getNotes } from '../utils/content';
+import { formatMonth } from '../utils/format';
+
+const notes = await getNotes();
+
+// 按月份分组，月份和月份内的日志都按时间倒序
+const groups = new Map<string, typeof notes>();
+for (const note of notes) {
+  const month = formatMonth(note.data.date);
+  const list = groups.get(month);
+  if (list) {
+    list.push(note);
+  } else {
+    groups.set(month, [note]);
+  }
+}
+const months = [...groups.entries()];
+---
+
+<BaseLayout title="日志" description="每天一点小进步：短记录时间线，按月份分组。">
+  <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">日志</h1>
+  <p class="mt-2 text-muted">共 {notes.length} 条短记录，按月份分组、按时间倒序。</p>
+
+  <div class="mt-10 space-y-12">
+    {
+      months.map(([month, items]) => (
+        <section>
+          <h2 class="text-sm font-medium text-muted">{month}</h2>
+          <div class="mt-4 space-y-6 border-l border-border pl-5">
+            {items.map((note) => (
+              <NoteItem note={note} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

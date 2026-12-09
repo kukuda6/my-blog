@@ -1,0 +1,30 @@
+---
+import { render } from 'astro:content';
+import type { Note } from '../utils/content';
+import { formatDate, toISODate } from '../utils/format';
+
+interface Props {
+  note: Note;
+  /** 时间线模式下把日期显示在左侧 */
+  showDate?: boolean;
+}
+
+const { note, showDate = true } = Astro.props;
+const { Content } = await render(note);
+---
+
+<div class="flex flex-col gap-1 sm:flex-row sm:gap-6">
+  {
+    showDate && (
+      <time
+        datetime={toISODate(note.data.date)}
+        class="shrink-0 text-sm text-muted sm:w-28 sm:pt-0.5"
+      >
+        {formatDate(note.data.date)}
+      </time>
+    )
+  }
+  <div class="note-body min-w-0 flex-1 text-fg">
+    <Content />
+  </div>
+</div>

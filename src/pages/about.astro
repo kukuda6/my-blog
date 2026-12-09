@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../consts';
+
+const skills = [
+  'HTML / CSS',
+  'JavaScript / TypeScript',
+  'Astro',
+  'Tailwind CSS',
+  'Git 与 GitHub',
+  'Markdown 写作',
+];
+---
+
+<BaseLayout title="关于" description={`关于 ${SITE.nickname}：简介、技能和联系方式。`}>
+  <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">关于</h1>
+
+  <div class="prose mt-8">
+    <h2>简介</h2>
+    <p>
+      你好，我是 {SITE.nickname}。{SITE.bio}
+    </p>
+    <p>
+      这个博客用来展示我做过的项目、记录学习心得和每天的进步。内容全部用 Markdown
+      写成，源码放在 GitHub 上。
+    </p>
+
+    <h2>技能</h2>
+    <ul>
+      {skills.map((skill) => <li>{skill}</li>)}
+    </ul>
+
+    <h2>联系方式</h2>
+    <ul>
+      <li>
+        GitHub：<a href={SITE.github} target="_blank" rel="noopener noreferrer">{SITE.github}</a>
+      </li>
+      <li>
+        邮箱：<a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </li>
+      <li>
+        文章订阅：<a href="/rss.xml">RSS</a>
+      </li>
+    </ul>
+  </div>
+</BaseLayout>
