@@ -2,9 +2,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// 部署前把 site 改成你自己的网站地址（Vercel 分配的地址或自定义域名）
+// 部署前把 site 改成你自己的网站地址（Netlify 分配的地址或自定义域名）
 export default defineConfig({
-  site: 'https://my-blog.vercel.app',
+  site: 'https://majestic-manatee-3e7384.netlify.app',
   output: 'static',
   // 保留行内元素之间的空格，避免中英文混排时文字粘连
   compressHTML: true,
