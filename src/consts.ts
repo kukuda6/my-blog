@@ -9,7 +9,7 @@ export const SITE = {
   bio: '一个正在学习前端开发的人，喜欢把学到的东西写下来。',
   avatar,
   ogImage: ogCover,
-  github: 'https://github.com/your-name',
+  github: 'https://github.com/kukuda6',
   email: 'gwangda156@gmail.com',
 } as const;
 
