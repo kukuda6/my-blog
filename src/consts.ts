@@ -10,7 +10,7 @@ export const SITE = {
   avatar,
   ogImage: ogCover,
   github: 'https://github.com/your-name',
-  email: 'your-name@example.com',
+  email: 'gwangda156@gmail.com',
 } as const;
 
 // 顶部导航
