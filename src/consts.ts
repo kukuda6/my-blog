@@ -1,5 +1,5 @@
 // 站点信息：改成你自己的昵称、简介和联系方式
-import avatar from './assets/images/avatar.svg';
+import avatar from './assets/images/avatar-github.jpg';
 import ogCover from './assets/images/og-cover.svg';
 
 export const SITE = {
