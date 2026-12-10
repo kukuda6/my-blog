@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getPosts } from '../../utils/content';
 
@@ -7,10 +8,13 @@ const posts = await getPosts();
 ---
 
 <BaseLayout title="文章" description="学习心得与教程文章，按发布时间倒序排列。">
-  <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">文章</h1>
-  <p class="mt-2 text-muted">共 {posts.length} 篇，按发布时间倒序排列。</p>
+  <PageHeader
+    kicker="Writing · 写作"
+    title="文章"
+    description={`共 ${posts.length} 篇，按发布时间倒序排列。`}
+  />
 
-  <div class="mt-8">
+  <div class="mt-6">
     {posts.map((post) => <PostCard post={post} />)}
   </div>
 </BaseLayout>

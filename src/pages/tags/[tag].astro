@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import NoteItem from '../../components/NoteItem.astro';
 import PostCard from '../../components/PostCard.astro';
 import { collectTags, getNotes, getPosts, type Note, type Post } from '../../utils/content';
@@ -28,15 +29,24 @@ const total = posts.length + notes.length;
 ---
 
 <BaseLayout title={`标签：${tag}`} description={`与「${tag}」相关的文章和日志，共 ${total} 条。`}>
-  <a href="/tags" class="text-sm text-accent transition-opacity hover:opacity-80">← 全部标签</a>
+  <a
+    href="/tags"
+    class="kicker inline-flex items-center gap-1.5 transition-colors hover:text-accent"
+  >
+    ← 全部标签
+  </a>
 
-  <h1 class="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">{tag}</h1>
-  <p class="mt-2 text-muted">共 {total} 条内容。</p>
+  <div class="mt-4">
+    <PageHeader kicker="Tag · 标签" title={`#${tag}`} description={`共 ${total} 条内容。`} />
+  </div>
 
   {
     posts.length > 0 && (
       <section class="mt-10">
-        <h2 class="text-lg font-semibold">文章（{posts.length}）</h2>
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 class="text-lg">文章</h2>
+          <span class="font-mono text-xs text-muted">{posts.length} 篇</span>
+        </div>
         <div class="mt-4">
           {posts.map((post) => (
             <PostCard post={post} />
@@ -49,8 +59,11 @@ const total = posts.length + notes.length;
   {
     notes.length > 0 && (
       <section class="mt-10">
-        <h2 class="text-lg font-semibold">日志（{notes.length}）</h2>
-        <div class="mt-4 space-y-5 border-l border-border pl-5" data-pagefind-ignore>
+        <div class="flex items-baseline justify-between gap-3 border-t border-border pt-5">
+          <h2 class="text-lg">日志</h2>
+          <span class="font-mono text-xs text-muted">{notes.length} 条</span>
+        </div>
+        <div class="mt-5 space-y-6 border-l border-border pl-6" data-pagefind-ignore>
           {notes.map((note) => (
             <NoteItem note={note} />
           ))}

@@ -30,6 +30,13 @@ export function formatDay(date: Date): string {
   return dayFormatter.format(date);
 }
 
+/** 杂志式的点分日期：2026.12.06 */
+export function formatDateDot(date: Date): string {
+  const month = String(date.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(date.getUTCDate()).padStart(2, '0');
+  return `${date.getUTCFullYear()}.${month}.${day}`;
+}
+
 export function toISODate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }

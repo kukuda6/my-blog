@@ -1,6 +1,6 @@
 ---
 import type { Post } from '../utils/content';
-import { formatDate, toISODate } from '../utils/format';
+import { formatDateDot, readingTime, toISODate } from '../utils/format';
 import RelativeTime from './RelativeTime.astro';
 import TagList from './TagList.astro';
 
@@ -9,27 +9,32 @@ interface Props {
 }
 
 const { post } = Astro.props;
+const minutes = readingTime(post.body);
 ---
 
-<article
-  class="border-b border-border py-6 first:pt-0 last:border-b-0 last:pb-0"
-  data-pagefind-ignore
->
-  <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
-    <time datetime={toISODate(post.data.date)}>{formatDate(post.data.date)}</time>
-    <span aria-hidden="true">·</span>
-    <RelativeTime date={post.data.date} />
-  </div>
+<article class="border-b border-border py-7 first:pt-0 last:border-b-0 last:pb-0" data-pagefind-ignore>
+  <div class="flex flex-col gap-2 sm:flex-row sm:gap-8">
+    <div class="flex shrink-0 items-center gap-2 text-xs text-muted sm:w-28 sm:flex-col sm:items-start sm:gap-1 sm:pt-1.5">
+      <time datetime={toISODate(post.data.date)} class="font-mono tracking-wide">
+        {formatDateDot(post.data.date)}
+      </time>
+      <span class="text-muted/70 sm:hidden" aria-hidden="true">·</span>
+      <RelativeTime date={post.data.date} />
+    </div>
 
-  <h2 class="mt-1.5 text-lg font-semibold leading-snug">
-    <a href={`/blog/${post.id}`} class="transition-colors hover:text-accent">
-      {post.data.title}
-    </a>
-  </h2>
+    <div class="min-w-0 flex-1">
+      <h2 class="text-xl leading-snug">
+        <a href={`/blog/${post.id}`} class="transition-colors hover:text-accent">
+          {post.data.title}
+        </a>
+      </h2>
 
-  <p class="mt-1.5 leading-relaxed text-muted">{post.data.summary}</p>
+      <p class="mt-2 leading-relaxed text-muted">{post.data.summary}</p>
 
-  <div class="mt-3">
-    <TagList tags={post.data.tags} />
+      <div class="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2">
+        <TagList tags={post.data.tags} />
+        <span class="font-mono text-xs tracking-wide text-muted/80">{minutes}</span>
+      </div>
+    </div>
   </div>
 </article>

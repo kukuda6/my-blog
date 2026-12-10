@@ -1,0 +1,23 @@
+---
+// 文章顶部的阅读进度条
+---
+<div class="fixed inset-x-0 top-0 z-50 h-0.5" aria-hidden="true">
+  <div id="reading-progress" class="h-full w-full origin-left scale-x-0 bg-accent"></div>
+</div>
+
+<script>
+  const bar = document.getElementById('reading-progress');
+
+  if (bar) {
+    const update = () => {
+      const doc = document.documentElement;
+      const max = doc.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+
+    update();
+    document.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+  }
+</script>

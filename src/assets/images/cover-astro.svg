@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <rect width="800" height="450" fill="#EEF2FF" />
-  <rect x="120" y="90" width="560" height="270" rx="14" fill="#ffffff" stroke="#C7D2FE" stroke-width="2" />
-  <rect x="150" y="120" width="200" height="16" rx="8" fill="#4F46E5" />
-  <rect x="150" y="160" width="500" height="12" rx="6" fill="#C7D2FE" />
-  <rect x="150" y="188" width="460" height="12" rx="6" fill="#C7D2FE" />
-  <rect x="150" y="216" width="500" height="12" rx="6" fill="#E0E7FF" />
-  <rect x="150" y="244" width="380" height="12" rx="6" fill="#E0E7FF" />
-  <rect x="150" y="296" width="120" height="34" rx="8" fill="#818CF8" />
+  <rect width="800" height="450" fill="#F3EDE2" />
+  <rect x="120" y="90" width="560" height="270" rx="14" fill="#FFFDF9" stroke="#E3D5C6" stroke-width="2" />
+  <rect x="150" y="120" width="200" height="16" rx="8" fill="#A8432C" />
+  <rect x="150" y="160" width="500" height="12" rx="6" fill="#E0D2C2" />
+  <rect x="150" y="188" width="460" height="12" rx="6" fill="#E0D2C2" />
+  <rect x="150" y="216" width="500" height="12" rx="6" fill="#EDE4D7" />
+  <rect x="150" y="244" width="380" height="12" rx="6" fill="#EDE4D7" />
+  <rect x="150" y="296" width="120" height="34" rx="8" fill="#C07156" />
 </svg>

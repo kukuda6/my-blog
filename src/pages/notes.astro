@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 import NoteItem from '../components/NoteItem.astro';
 import { getNotes } from '../utils/content';
 import { formatMonth } from '../utils/format';
@@ -21,15 +22,22 @@ const months = [...groups.entries()];
 ---
 
 <BaseLayout title="日志" description="每天一点小进步：短记录时间线，按月份分组。">
-  <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">日志</h1>
-  <p class="mt-2 text-muted">共 {notes.length} 条短记录，按月份分组、按时间倒序。</p>
+  <PageHeader
+    kicker="Notes · 日志"
+    title="日志"
+    description={`共 ${notes.length} 条短记录，按月份分组、按时间倒序。`}
+  />
 
   <div class="mt-10 space-y-12">
     {
       months.map(([month, items]) => (
         <section>
-          <h2 class="text-sm font-medium text-muted">{month}</h2>
-          <div class="mt-4 space-y-6 border-l border-border pl-5">
+          <div class="flex items-center gap-4">
+            <h2 class="text-lg">{month}</h2>
+            <span class="h-px flex-1 bg-border" aria-hidden="true" />
+            <span class="font-mono text-xs text-muted">{items.length} 条</span>
+          </div>
+          <div class="mt-5 space-y-6 border-l border-border pl-6">
             {items.map((note) => (
               <NoteItem note={note} />
             ))}

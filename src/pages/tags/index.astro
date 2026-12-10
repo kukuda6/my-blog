@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import { collectTags, getNotes, getPosts } from '../../utils/content';
 
 const posts = await getPosts();
@@ -8,19 +9,24 @@ const tags = collectTags(posts, notes);
 ---
 
 <BaseLayout title="标签" description="按标签浏览文章和日志。">
-  <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">标签</h1>
-  <p class="mt-2 text-muted">共 {tags.length} 个标签，点击查看对应的文章和日志。</p>
+  <PageHeader
+    kicker="Index · 标签"
+    title="标签"
+    description={`共 ${tags.length} 个标签，点击查看对应的文章和日志。`}
+  />
 
-  <ul class="mt-8 flex flex-wrap gap-3">
+  <ul class="mt-8 flex flex-wrap gap-2.5">
     {
       tags.map(({ tag, count }) => (
         <li>
           <a
             href={`/tags/${encodeURIComponent(tag)}`}
-            class="inline-flex items-center gap-2 rounded-full border border-border px-3 py-1 text-sm text-muted transition-colors hover:border-accent hover:text-accent"
+            class="group inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm text-fg transition-colors hover:border-accent/60 hover:bg-accent-soft hover:text-accent"
           >
             {tag}
-            <span class="text-xs">{count}</span>
+            <span class="font-mono text-[0.7rem] text-muted transition-colors group-hover:text-accent">
+              {count}
+            </span>
           </a>
         </li>
       ))

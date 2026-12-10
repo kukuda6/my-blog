@@ -1,0 +1,30 @@
+---
+interface Props {
+  /** 栏目的序号，显示成一枚小号数字，比如 "01" */
+  index: string;
+  title: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { index, title, href, linkLabel } = Astro.props;
+---
+
+<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-t border-border pt-5">
+  <div class="flex items-baseline gap-3">
+    <span class="font-mono text-xs tabular-nums text-accent">{index}</span>
+    <h2 class="font-serif text-xl">{title}</h2>
+  </div>
+
+  {
+    href && (
+      <a
+        href={href}
+        class="group inline-flex items-center gap-1.5 font-mono text-xs tracking-wide text-muted transition-colors hover:text-accent"
+      >
+        {linkLabel ?? '查看全部'}
+        <span class="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+      </a>
+    )
+  }
+</div>

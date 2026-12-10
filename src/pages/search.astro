@@ -1,25 +1,23 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
 ---
 
 <BaseLayout title="搜索" description="搜索站内的文章、项目和日志。" searchable={false}>
-  <div>
-    <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">搜索</h1>
-    <p class="mt-2 text-muted">输入关键词，搜索文章、项目和日志。</p>
+  <PageHeader kicker="Search · 搜索" title="搜索" description="输入关键词，搜索文章、项目和日志。" />
 
-    <label class="sr-only" for="search-input">搜索关键词</label>
-    <input
-      id="search-input"
-      type="search"
-      placeholder="例如：深色模式"
-      autocomplete="off"
-      class="mt-6 w-full rounded-md border border-border bg-transparent px-4 py-2.5 text-base text-fg placeholder:text-muted focus:border-accent focus:outline-none"
-    />
+  <label class="sr-only" for="search-input">搜索关键词</label>
+  <input
+    id="search-input"
+    type="search"
+    placeholder="例如：深色模式"
+    autocomplete="off"
+    class="mt-8 w-full rounded-sm border border-border bg-surface px-4 py-3 font-serif text-lg text-fg placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none"
+  />
 
-    <p id="search-status" class="mt-4 text-sm text-muted" role="status" aria-live="polite"></p>
+  <p id="search-status" class="mt-4 font-mono text-xs text-muted" role="status" aria-live="polite"></p>
 
-    <ul id="search-results" class="mt-6 divide-y divide-border"></ul>
-  </div>
+  <ul id="search-results" class="mt-4 divide-y divide-border"></ul>
 </BaseLayout>
 
 <script>
@@ -67,15 +65,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
   function resultItem(data: PagefindResult): HTMLLIElement {
     const item = document.createElement('li');
-    item.className = 'py-4';
+    item.className = 'py-5';
 
     const link = document.createElement('a');
     link.href = data.url;
-    link.className = 'text-base font-medium transition-colors hover:text-accent';
+    link.className = 'font-serif text-lg leading-snug transition-colors hover:text-accent';
     link.textContent = data.meta.title ?? data.url;
 
     const url = document.createElement('p');
-    url.className = 'mt-1 text-xs text-muted';
+    url.className = 'mt-1.5 font-mono text-[0.7rem] tracking-wide text-muted';
     url.textContent = data.url;
 
     const excerpt = document.createElement('p');

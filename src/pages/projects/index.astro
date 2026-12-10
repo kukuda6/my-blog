@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getProjects } from '../../utils/content';
 
@@ -7,10 +8,13 @@ const projects = await getProjects();
 ---
 
 <BaseLayout title="项目" description="我做过的项目：简介、技术栈、源码和在线演示。">
-  <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">项目</h1>
-  <p class="mt-2 text-muted">共 {projects.length} 个项目，按时间倒序排列。</p>
+  <PageHeader
+    kicker="Works · 项目"
+    title="项目"
+    description={`共 ${projects.length} 个项目，按时间倒序排列。`}
+  />
 
-  <div class="mt-8 grid gap-6 sm:grid-cols-2">
+  <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {projects.map((project) => <ProjectCard project={project} />)}
   </div>
 </BaseLayout>

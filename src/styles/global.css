@@ -3,39 +3,63 @@
 /* 深色模式由 html 上的 .dark 类控制（手动切换 + 跟随系统） */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* ---------- 配色：暖白纸感 ---------- */
 :root {
-  --bg: #ffffff;
-  --bg-subtle: #fafafa;
-  --fg: #18181b;
-  --muted: #52525b;
-  --border: #e4e4e7;
-  --accent: #4f46e5;
-  --accent-soft: #eef2ff;
+  --bg: #faf8f3;
+  --surface: #fffdf9;
+  --bg-subtle: #f2eee5;
+  --fg: #211d17;
+  --muted: #6e665a;
+  --border: #e6dfd2;
+  --border-strong: #d5cbbb;
+  --accent: #a8432c;
+  --accent-soft: #f5e7e0;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #0c0c0e;
-  --bg-subtle: #131316;
-  --fg: #e4e4e7;
-  --muted: #a1a1aa;
-  --border: #27272a;
-  --accent: #818cf8;
-  --accent-soft: #1e1b4b;
+  --bg: #131210;
+  --surface: #1a1815;
+  --bg-subtle: #201d19;
+  --fg: #eae4d8;
+  --muted: #a49b8c;
+  --border: #2c2822;
+  --border-strong: #3d362c;
+  --accent: #e0906e;
+  --accent-soft: #332219;
   color-scheme: dark;
 }
 
 @theme inline {
   --color-bg: var(--bg);
+  --color-surface: var(--surface);
   --color-bg-subtle: var(--bg-subtle);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+
   --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
     system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* 标题：先取西文衬线，中文回退到思源宋体 / 宋体 */
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman",
+    "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", STSong, SimSun, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.04), 0 14px 34px -20px rgb(62 47 30 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 24px 48px -24px rgb(62 47 30 / 0.38);
+}
+
+/* 小号、字距拉开的标签，用来做杂志式栏目名 */
+@utility kicker {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 @layer base {
@@ -46,9 +70,27 @@
 
   body {
     background-color: var(--bg);
+    /* 顶部一层很淡的暖色光晕，像纸面受光 */
+    background-image: radial-gradient(58rem 26rem at 50% -12%, rgb(168 67 44 / 0.06), transparent 70%);
+    background-repeat: no-repeat;
     color: var(--fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .dark body {
+    background-image: radial-gradient(58rem 26rem at 50% -12%, rgb(224 144 110 / 0.07), transparent 70%);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: -0.008em;
   }
 
   ::selection {
@@ -62,41 +104,49 @@
   }
 }
 
-/* Markdown 正文 */
+/* ---------- Markdown 正文 ---------- */
 .prose {
-  max-width: 70ch;
+  max-width: 68ch;
   font-size: 1.0625rem;
-  line-height: 1.8;
+  line-height: 1.9;
   color: var(--fg);
   overflow-wrap: break-word;
 }
 
 .prose > * + * {
-  margin-top: 1.25em;
+  margin-top: 1.35em;
 }
 
 .prose h2,
 .prose h3,
 .prose h4 {
-  font-weight: 600;
-  line-height: 1.4;
-  scroll-margin-top: 5rem;
+  line-height: 1.45;
+  scroll-margin-top: 6rem;
 }
 
 .prose h2 {
-  margin-top: 2.5em;
-  margin-bottom: 0.75em;
+  margin-top: 2.75em;
+  margin-bottom: 0.9em;
+  padding-top: 1em;
+  border-top: 1px solid var(--border);
   font-size: 1.5rem;
 }
 
 .prose h3 {
-  margin-top: 2em;
-  margin-bottom: 0.5em;
+  margin-top: 2.2em;
+  margin-bottom: 0.6em;
   font-size: 1.25rem;
 }
 
+/* 正文第一个标题不画顶线，避免和文章头部的分隔线叠成双线 */
+.prose > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
 .prose h4 {
-  margin-top: 1.75em;
+  margin-top: 1.9em;
   margin-bottom: 0.5em;
   font-size: 1.0625rem;
 }
@@ -104,7 +154,13 @@
 .prose a {
   color: var(--accent);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
   text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  text-decoration-color: var(--accent);
 }
 
 .prose strong {
@@ -129,8 +185,10 @@
 }
 
 .prose blockquote {
-  border-left: 3px solid var(--accent);
-  padding-left: 1em;
+  border-left: 2px solid var(--accent);
+  padding: 0.1em 0 0.1em 1.1em;
+  font-family: var(--font-serif);
+  font-size: 1.05em;
   color: var(--muted);
 }
 
@@ -140,7 +198,7 @@
 
 .prose img {
   border: 1px solid var(--border);
-  border-radius: 0.5rem;
+  border-radius: 0.375rem;
 }
 
 .prose table {
@@ -157,6 +215,7 @@
 
 .prose th {
   background-color: var(--bg-subtle);
+  font-weight: 600;
 }
 
 .prose :not(pre) > code {
@@ -165,23 +224,23 @@
   background-color: var(--bg-subtle);
   padding: 0.15em 0.4em;
   font-family: var(--font-mono);
-  font-size: 0.875em;
+  font-size: 0.85em;
 }
 
 .prose pre {
   overflow-x: auto;
   border: 1px solid var(--border);
   border-radius: 0.5rem;
-  padding: 1rem;
+  padding: 1.1rem;
   font-family: var(--font-mono);
   font-size: 0.875rem;
   line-height: 1.7;
 }
 
-/* 日志的短内容 */
+/* ---------- 日志的短内容 ---------- */
 .note-body {
   font-size: 0.95rem;
-  line-height: 1.75;
+  line-height: 1.8;
 }
 
 .note-body > * + * {

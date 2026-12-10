@@ -11,14 +11,16 @@ const items = headings.filter((heading) => heading.depth === 2 || heading.depth 
 
 {
   items.length > 0 && (
-    <nav aria-label="文章目录" class="lg:sticky lg:top-20">
-      <p class="mb-3 text-xs font-medium tracking-wider text-muted">目录</p>
-      <ul class="space-y-2 text-sm">
+    <nav aria-label="文章目录" class="lg:sticky lg:top-24" data-toc>
+      <p class="kicker mb-4">目录 · Contents</p>
+      <ul class="border-l border-border text-sm">
         {items.map((heading) => (
-          <li class={heading.depth === 3 ? 'pl-4' : ''}>
+          <li>
             <a
               href={`#${heading.slug}`}
-              class="text-muted transition-colors hover:text-accent"
+              class={`-ml-0.5 block border-l-2 border-transparent py-1 pr-2 text-muted transition-colors hover:text-fg ${
+                heading.depth === 3 ? 'pl-7' : 'pl-4'
+              }`}
             >
               {heading.text}
             </a>
@@ -28,3 +30,36 @@ const items = headings.filter((heading) => heading.depth === 2 || heading.depth 
     </nav>
   )
 }
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-toc]');
+
+  if (nav) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const headings = links
+      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const setActive = (id: string | null) => {
+      for (const link of links) {
+        const active = id !== null && decodeURIComponent(link.hash.slice(1)) === id;
+        link.classList.toggle('border-accent', active);
+        link.classList.toggle('text-fg', active);
+        link.classList.toggle('font-medium', active);
+        link.classList.toggle('text-muted', !active);
+      }
+    };
+
+    const update = () => {
+      let current: string | null = null;
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top <= 120) current = heading.id;
+      }
+      setActive(current);
+    };
+
+    update();
+    document.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+  }
+</script>
