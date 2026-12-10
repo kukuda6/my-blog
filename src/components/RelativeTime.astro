@@ -1,0 +1,11 @@
+---
+import { relativeTime } from '../utils/format';
+
+interface Props {
+  date: Date;
+}
+
+const { date } = Astro.props;
+---
+
+<time datetime={date.toISOString()} data-relative-time>{relativeTime(date)}</time>

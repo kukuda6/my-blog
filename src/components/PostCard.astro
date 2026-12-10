@@ -1,6 +1,7 @@
 ---
 import type { Post } from '../utils/content';
-import { formatDate, readingTime, toISODate } from '../utils/format';
+import { formatDate, toISODate } from '../utils/format';
+import RelativeTime from './RelativeTime.astro';
 import TagList from './TagList.astro';
 
 interface Props {
@@ -17,7 +18,7 @@ const { post } = Astro.props;
   <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
     <time datetime={toISODate(post.data.date)}>{formatDate(post.data.date)}</time>
     <span aria-hidden="true">·</span>
-    <span>{readingTime(post.body)}</span>
+    <RelativeTime date={post.data.date} />
   </div>
 
   <h2 class="mt-1.5 text-lg font-semibold leading-snug">

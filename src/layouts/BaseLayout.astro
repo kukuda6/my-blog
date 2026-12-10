@@ -88,5 +88,29 @@ const ogImage = new URL((await getImage({ src: image, format: 'png' })).src, bas
       <slot />
     </main>
     <Footer />
+
+    {/* 相对发布时间：HTML 里是渲染时算的，这里按当前时间实时刷新（逻辑与 format.ts 保持一致） */}
+    <script is:inline>
+      (function () {
+        function relative(date) {
+          var diff = Math.max(0, Date.now() - date.getTime());
+          var minutes = Math.floor(diff / 60000);
+          if (minutes < 1) return '刚刚';
+          if (minutes < 60) return minutes + ' 分钟前';
+          var hours = Math.floor(minutes / 60);
+          if (hours < 24) return hours + ' 小时前';
+          return Math.floor(hours / 24) + ' 天前';
+        }
+        function update() {
+          var nodes = document.querySelectorAll('time[data-relative-time]');
+          for (var i = 0; i < nodes.length; i++) {
+            var time = Date.parse(nodes[i].getAttribute('datetime'));
+            if (!isNaN(time)) nodes[i].textContent = relative(new Date(time));
+          }
+        }
+        update();
+        setInterval(update, 60000);
+      })();
+    </script>
   </body>
 </html>
