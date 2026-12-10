@@ -46,17 +46,3 @@ export function readingTime(body: string | undefined): string {
   const minutes = Math.max(1, Math.round((cjkCount + wordCount * 1.5) / 400));
   return `约 ${minutes} 分钟`;
 }
-
-/**
- * 相对发布时间：1 小时内按分钟、1 天内按小时，再往前按天。
- * 注意：这段逻辑与 BaseLayout 里的内联脚本保持一致，改的时候两处一起改。
- */
-export function relativeTime(date: Date, now: Date = new Date()): string {
-  const diff = Math.max(0, now.getTime() - date.getTime());
-  const minutes = Math.floor(diff / 60_000);
-  if (minutes < 1) return '刚刚';
-  if (minutes < 60) return `${minutes} 分钟前`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours} 小时前`;
-  return `${Math.floor(hours / 24)} 天前`;
-}
