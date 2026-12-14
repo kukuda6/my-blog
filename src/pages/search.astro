@@ -1,30 +1,97 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+
+const suggestions = ['Astro', '深色模式', 'Tailwind', '内容集合', 'Git'];
 ---
 
 <BaseLayout title="搜索" description="搜索站内的文章、项目和日志。" searchable={false}>
-  <PageHeader kicker="Search · 搜索" title="搜索" description="输入关键词，搜索文章、项目和日志。" />
-
-  <label class="sr-only" for="search-input">搜索关键词</label>
-  <input
-    id="search-input"
-    type="search"
-    placeholder="例如：深色模式"
-    autocomplete="off"
-    class="mt-8 w-full rounded-sm border border-border bg-surface px-4 py-3 font-serif text-lg text-fg placeholder:text-muted/70 transition-colors focus:border-accent focus:outline-none"
+  <PageHeader
+    kicker="Search · 搜索"
+    title="搜索"
+    description="输入关键词，搜索文章、项目和日志。也可以随时按 Ctrl / ⌘ + K 打开快速跳转。"
+    meta="FULL TEXT"
   />
 
-  <p id="search-status" class="mt-4 font-mono text-xs text-muted" role="status" aria-live="polite"></p>
+  <div class="mt-10 max-w-3xl" data-search-app>
+    <label class="sr-only" for="search-input">搜索关键词</label>
 
-  <ul id="search-results" class="mt-4 divide-y divide-border"></ul>
+    <div class="search-field">
+      <svg
+        class="h-5 w-5 shrink-0 text-faint"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="11" cy="11" r="6.5"></circle>
+        <path d="M16 16l4.5 4.5"></path>
+      </svg>
+
+      <input
+        id="search-input"
+        type="search"
+        placeholder="例如：深色模式、Astro、Git…"
+        autocomplete="off"
+        spellcheck="false"
+        class="min-w-0 flex-1 border-0 bg-transparent font-serif text-xl text-fg outline-none placeholder:text-faint sm:text-2xl"
+      />
+
+      <kbd class="hidden shrink-0 rounded-[0.3rem] bg-surface-2 px-1.5 py-1 font-mono text-[0.625rem] text-faint sm:block">
+        /
+      </kbd>
+    </div>
+
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+      <span class="kicker !text-[0.5625rem]">试试</span>
+      {
+        suggestions.map((word) => (
+          <button
+            type="button"
+            data-search-suggestion={word}
+            class="rounded-full border border-border px-2.5 py-1 font-mono text-[0.625rem] tracking-[0.04em] text-muted transition-colors hover:border-accent/50 hover:bg-accent-soft hover:text-accent"
+          >
+            {word}
+          </button>
+        ))
+      }
+    </div>
+
+    <p
+      id="search-status"
+      class="mt-6 font-mono text-[0.625rem] tracking-[0.08em] text-faint"
+      role="status"
+      aria-live="polite"
+    >
+    </p>
+
+    <ul id="search-results" class="mt-2 border-t border-border"></ul>
+  </div>
 </BaseLayout>
 
-<script>
-  const input = document.getElementById('search-input') as HTMLInputElement;
-  const status = document.getElementById('search-status') as HTMLElement;
-  const list = document.getElementById('search-results') as HTMLUListElement;
+<style>
+  .search-field {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.95rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.3s ease;
+  }
 
+  .search-field:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+</style>
+
+<script>
   type PagefindResult = {
     url: string;
     excerpt: string;
@@ -36,97 +103,192 @@ import PageHeader from '../components/PageHeader.astro';
     search: (query: string) => Promise<{ results: { data: () => Promise<PagefindResult> }[] }>;
   };
 
-  let pagefind: Pagefind | null = null;
-  let timer: ReturnType<typeof setTimeout> | undefined;
+  function mountSearch() {
+    const app = document.querySelector<HTMLElement>('[data-search-app]');
+    if (!app || app.dataset.searchReady) return;
+    app.dataset.searchReady = '1';
 
-  async function loadPagefind(): Promise<Pagefind | null> {
-    if (pagefind) return pagefind;
-    try {
-      // 索引由 npm run build 之后生成，开发模式下这个文件还不存在
-      const moduleUrl = '/pagefind/pagefind.js';
-      const mod = (await import(/* @vite-ignore */ moduleUrl)) as Pagefind;
-      await mod.init();
-      pagefind = mod;
-      return pagefind;
-    } catch {
-      return null;
+    const input = app.querySelector<HTMLInputElement>('#search-input')!;
+    const status = app.querySelector<HTMLElement>('#search-status')!;
+    const list = app.querySelector<HTMLUListElement>('#search-results')!;
+    if (!input || !status || !list) return;
+
+    let pagefind: Pagefind | null = null;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    async function loadPagefind(): Promise<Pagefind | null> {
+      if (pagefind) return pagefind;
+      try {
+        // 索引由 npm run build 之后生成，开发模式下这个文件还不存在
+        const moduleUrl = '/pagefind/pagefind.js';
+        const mod = (await import(/* @vite-ignore */ moduleUrl)) as Pagefind;
+        await mod.init();
+        pagefind = mod;
+        return pagefind;
+      } catch {
+        return null;
+      }
+    }
+
+    // 只保留 <mark>，其余标签全部丢掉，避免索引内容里的标签被当成 HTML 插入页面
+    function excerptNodes(html: string): HTMLDivElement {
+      const holder = document.createElement('div');
+      holder.innerHTML = html;
+      for (const el of holder.querySelectorAll('*:not(mark)')) {
+        el.replaceWith(...el.childNodes);
+      }
+      return holder;
+    }
+
+    function resultItem(data: PagefindResult): HTMLLIElement {
+      const item = document.createElement('li');
+      item.className = 'border-b border-border';
+
+      const link = document.createElement('a');
+      link.href = data.url;
+      link.className = 'group block py-5 no-underline';
+
+      const top = document.createElement('div');
+      top.className = 'flex items-baseline gap-3';
+
+      const title = document.createElement('h2');
+      title.className =
+        'font-serif text-[1.2rem] leading-snug text-fg transition-colors group-hover:text-accent sm:text-[1.35rem]';
+      title.textContent = data.meta.title ?? data.url;
+
+      const arrow = document.createElement('span');
+      arrow.className =
+        'ml-auto shrink-0 font-mono text-sm text-accent opacity-0 transition-opacity group-hover:opacity-100';
+      arrow.setAttribute('aria-hidden', 'true');
+      arrow.textContent = '→';
+
+      top.append(title, arrow);
+
+      const url = document.createElement('p');
+      url.className = 'mt-1.5 font-mono text-[0.625rem] tracking-[0.04em] text-faint';
+      url.textContent = data.url;
+
+      const excerpt = document.createElement('p');
+      excerpt.className = 'mt-2.5 text-sm leading-relaxed text-muted';
+      excerpt.append(excerptNodes(data.excerpt));
+
+      link.append(top, url, excerpt);
+      item.append(link);
+      return item;
+    }
+
+    function showStatus(text: string) {
+      status.textContent = text;
+    }
+
+    function emptyState(title: string, detail: string, code?: string) {
+      const item = document.createElement('li');
+      item.className = 'mt-6 rounded-xl border border-dashed border-border-strong/70 px-6 py-10';
+
+      const heading = document.createElement('p');
+      heading.className = 'font-serif text-xl text-fg';
+      heading.textContent = title;
+
+      const text = document.createElement('p');
+      text.className = 'mt-2 text-sm leading-relaxed text-muted';
+      text.textContent = detail;
+
+      item.append(heading, text);
+
+      if (code) {
+        const pre = document.createElement('code');
+        pre.className =
+          'mt-4 inline-block rounded bg-surface-2 px-2 py-1 font-mono text-xs text-accent';
+        pre.textContent = code;
+        item.append(pre);
+      }
+
+      list.replaceChildren(item);
+    }
+
+    async function runSearch(query: string) {
+      const url = new URL(location.href);
+      if (query) url.searchParams.set('q', query);
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+
+      if (!query) {
+        list.replaceChildren();
+        showStatus('输入关键词开始搜索。');
+        return;
+      }
+
+      showStatus('正在搜索…');
+
+      const pf = await loadPagefind();
+      if (!pf) {
+        list.replaceChildren();
+        showStatus('');
+        emptyState(
+          '搜索索引还没有生成',
+          '开发模式下不生成索引。先运行构建，再用 preview 打开本页就能搜了。',
+          'npm run build && npm run preview'
+        );
+        return;
+      }
+
+      const { results } = await pf.search(query);
+      if (results.length === 0) {
+        list.replaceChildren();
+        showStatus('');
+        emptyState(`没有找到与「${query}」相关的内容`, '换个短一点的关键词，或者试试「Astro」「深色模式」。');
+        return;
+      }
+
+      const data = await Promise.all(results.slice(0, 20).map((result) => result.data()));
+      list.replaceChildren(...data.map(resultItem));
+      showStatus(`找到 ${results.length} 条结果`);
+    }
+
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      const query = input.value.trim();
+      timer = setTimeout(() => void runSearch(query), 250);
+    });
+
+    app.querySelectorAll<HTMLButtonElement>('[data-search-suggestion]').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        input.value = chip.dataset.searchSuggestion ?? '';
+        input.focus();
+        void runSearch(input.value.trim());
+      });
+    });
+
+    const onSlash = (event: KeyboardEvent) => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      const active = document.activeElement;
+      if (
+        active instanceof HTMLInputElement ||
+        active instanceof HTMLTextAreaElement ||
+        (active instanceof HTMLElement && active.isContentEditable)
+      ) {
+        return;
+      }
+      event.preventDefault();
+      input.focus();
+    };
+
+    document.addEventListener('keydown', onSlash);
+    document.addEventListener(
+      'astro:before-swap',
+      () => document.removeEventListener('keydown', onSlash),
+      { once: true }
+    );
+
+    const initial = new URLSearchParams(location.search).get('q')?.trim() ?? '';
+    if (initial) input.value = initial;
+    void runSearch(initial);
+
+    if (window.matchMedia('(min-width: 768px)').matches) {
+      input.focus({ preventScroll: true });
     }
   }
 
-  // 只保留 <mark>，其余标签全部丢掉，避免索引内容里的标签被当成 HTML 插入页面
-  function excerptNodes(html: string): HTMLDivElement {
-    const holder = document.createElement('div');
-    holder.innerHTML = html;
-    for (const el of holder.querySelectorAll('*:not(mark)')) {
-      el.replaceWith(...el.childNodes);
-    }
-    return holder;
-  }
-
-  function resultItem(data: PagefindResult): HTMLLIElement {
-    const item = document.createElement('li');
-    item.className = 'py-5';
-
-    const link = document.createElement('a');
-    link.href = data.url;
-    link.className = 'font-serif text-lg leading-snug transition-colors hover:text-accent';
-    link.textContent = data.meta.title ?? data.url;
-
-    const url = document.createElement('p');
-    url.className = 'mt-1.5 font-mono text-[0.7rem] tracking-wide text-muted';
-    url.textContent = data.url;
-
-    const excerpt = document.createElement('p');
-    excerpt.className = 'mt-2 text-sm leading-relaxed text-muted';
-    excerpt.append(excerptNodes(data.excerpt));
-
-    item.append(link, url, excerpt);
-    return item;
-  }
-
-  function showStatus(text: string) {
-    status.textContent = text;
-  }
-
-  async function runSearch(query: string) {
-    const url = new URL(location.href);
-    if (query) url.searchParams.set('q', query);
-    else url.searchParams.delete('q');
-    history.replaceState(null, '', url);
-
-    if (!query) {
-      list.replaceChildren();
-      showStatus('请输入关键词。');
-      return;
-    }
-
-    const pf = await loadPagefind();
-    if (!pf) {
-      list.replaceChildren();
-      showStatus('搜索索引还没有生成：先运行 npm run build，再用 npm run preview 打开本页。');
-      return;
-    }
-
-    const { results } = await pf.search(query);
-    if (results.length === 0) {
-      list.replaceChildren();
-      showStatus(`没有找到与「${query}」相关的内容。`);
-      return;
-    }
-
-    const data = await Promise.all(results.slice(0, 20).map((result) => result.data()));
-    list.replaceChildren(...data.map(resultItem));
-    showStatus(`找到 ${results.length} 条结果。`);
-  }
-
-  input.addEventListener('input', () => {
-    clearTimeout(timer);
-    const query = input.value.trim();
-    timer = setTimeout(() => void runSearch(query), 250);
-  });
-
-  const initial = new URLSearchParams(location.search).get('q')?.trim() ?? '';
-  if (initial) input.value = initial;
-  void runSearch(initial);
-  input.focus();
+  mountSearch();
+  document.addEventListener('astro:page-load', mountSearch);
 </script>

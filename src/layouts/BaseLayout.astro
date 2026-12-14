@@ -1,7 +1,10 @@
 ---
 import { getImage } from 'astro:assets';
-import Header from '../components/Header.astro';
+import { ClientRouter } from 'astro:transitions';
+import BackToTop from '../components/BackToTop.astro';
+import CommandPalette from '../components/CommandPalette.astro';
 import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
 import { SITE } from '../consts';
 import '../styles/global.css';
 
@@ -41,6 +44,8 @@ const ogImage = new URL((await getImage({ src: image, format: 'png' })).src, bas
     <meta name="description" content={description} />
     <meta name="author" content={SITE.nickname} />
     <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#f6f2e9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#11100e" media="(prefers-color-scheme: dark)" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
@@ -66,6 +71,7 @@ const ogImage = new URL((await getImage({ src: image, format: 'png' })).src, bas
     {/* 在页面渲染前决定主题，避免刷新时闪烁 */}
     <script is:inline>
       (function () {
+        document.documentElement.classList.add('js');
         var dark;
         try {
           var stored = localStorage.getItem('theme');
@@ -78,39 +84,29 @@ const ogImage = new URL((await getImage({ src: image, format: 'png' })).src, bas
         document.documentElement.classList.toggle('dark', dark);
       })();
     </script>
+    <ClientRouter />
   </head>
   <body class="flex min-h-screen flex-col">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:border focus:border-border focus:bg-surface focus:px-4 focus:py-2 focus:text-sm"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-sm focus:border focus:border-border focus:bg-surface focus:px-4 focus:py-2 focus:text-sm"
     >
       跳到正文
     </a>
     <Header />
     <main
       id="main"
-      class="mx-auto w-full max-w-4xl flex-1 px-5 py-14 sm:px-8 sm:py-20"
+      class="container-page w-full flex-1 pb-24 pt-10 sm:pt-14"
       data-pagefind-body={searchable ? true : undefined}
     >
       <slot />
     </main>
     <Footer />
+    <CommandPalette />
+    <BackToTop />
 
-    {/* 相对发布时间：HTML 里是渲染时算的，这里按当前时间实时刷新 */}
     <script>
-      import { relativeTime } from '../utils/relative-time';
-
-      function update() {
-        document.querySelectorAll<HTMLTimeElement>('time[data-relative-time]').forEach((el) => {
-          const iso = el.getAttribute('datetime');
-          if (!iso) return;
-          const time = Date.parse(iso);
-          if (!Number.isNaN(time)) el.textContent = relativeTime(new Date(time));
-        });
-      }
-
-      update();
-      setInterval(update, 60_000);
+      import '../scripts/site';
     </script>
   </body>
 </html>

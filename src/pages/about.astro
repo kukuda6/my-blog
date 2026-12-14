@@ -1,6 +1,6 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/PageHeader.astro';
 import { SITE } from '../consts';
 
 const skills = [
@@ -11,72 +11,168 @@ const skills = [
   'Git 与 GitHub',
   'Markdown 写作',
 ];
+
+const contacts = [
+  { label: 'GitHub', value: SITE.github.replace('https://', ''), href: SITE.github, external: true },
+  { label: '邮箱', value: SITE.email, href: `mailto:${SITE.email}`, external: false },
+  { label: '订阅', value: 'RSS Feed', href: '/rss.xml', external: false },
+  { label: '源码', value: '这个博客的代码', href: SITE.github, external: true },
+];
 ---
 
-<BaseLayout title="关于" description={`关于 ${SITE.nickname}：简介、技能和联系方式。`}>
-  <PageHeader
-    kicker="About · 关于"
-    title="关于"
-    description={`关于 ${SITE.nickname}：简介、技能和联系方式。`}
-  />
+<BaseLayout title="关于" description={`关于 ${SITE.nickname}：简介、技能和联系方式。`} searchable={false}>
+  <header class="border-b border-border pb-10 sm:pb-12" data-reveal>
+    <div class="flex items-center gap-3">
+      <span class="kicker flex items-center gap-2.5">
+        <span class="inline-block h-1.5 w-1.5 rotate-45 bg-accent" aria-hidden="true"></span>
+        About · 关于
+      </span>
+      <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
+      <span class="kicker !text-[0.625rem]">W.W / 2026</span>
+    </div>
 
-  <div class="mt-10 space-y-12">
-    <section>
-      <h2 class="text-2xl">简介</h2>
-      <div class="prose mt-4">
-        <p>
-          你好，我是 {SITE.nickname}。{SITE.bio}
+    <h1 class="mt-5 text-[2.6rem] leading-[1.05] tracking-[-0.035em] sm:text-[3.8rem]">
+      关于
+    </h1>
+    <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+      关于 {SITE.nickname}：一个正在学习前端开发的人，以及这个用 Astro 搭起来的小站。
+    </p>
+
+    <Image
+      src={SITE.avatar}
+      alt={`${SITE.nickname} 的头像`}
+      width={160}
+      height={160}
+      format="webp"
+      class="mt-8 h-20 w-20 rounded-full border border-border-strong object-cover lg:hidden"
+    />
+  </header>
+
+  <div class="mt-12 grid gap-14 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
+    <div class="min-w-0 space-y-14">
+      <section aria-labelledby="about-intro">
+        <div class="flex items-baseline gap-3">
+          <span class="index-num">01</span>
+          <h2 id="about-intro" class="text-[1.6rem]">简介</h2>
+        </div>
+        <div class="prose mt-5">
+          <p>
+            你好，我是 {SITE.nickname}。{SITE.bio}
+          </p>
+          <p>
+            这个博客用来展示我做过的项目、记录学习心得和每天的进步。内容全部用 Markdown
+            写成，源码放在 GitHub 上。
+          </p>
+          <p>
+            我喜欢把学到的知识整理成能看懂的文字。写不出来的时候，就先把当天做了什么原样记下来——写得再差，也比不写好。
+          </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="about-skills">
+        <div class="flex items-baseline gap-3">
+          <span class="index-num">02</span>
+          <h2 id="about-skills" class="text-[1.6rem]">技能</h2>
+        </div>
+        <ul class="mt-6 grid gap-x-10 sm:grid-cols-2">
+          {
+            skills.map((skill, index) => (
+              <li class="flex items-baseline gap-4 border-t border-border py-3.5">
+                <span class="font-mono text-[0.625rem] tracking-[0.1em] text-faint">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span class="text-[0.9375rem] text-fg">{skill}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section aria-labelledby="about-contact">
+        <div class="flex items-baseline gap-3">
+          <span class="index-num">03</span>
+          <h2 id="about-contact" class="text-[1.6rem]">联系方式</h2>
+        </div>
+        <dl class="mt-6 border-t border-border">
+          {
+            contacts.map((contact) => (
+              <div class="flex flex-col gap-1 border-b border-border py-4 sm:flex-row sm:items-baseline sm:gap-6">
+                <dt class="kicker w-24 shrink-0 !text-[0.5625rem]">{contact.label}</dt>
+                <dd class="min-w-0">
+                  <a
+                    href={contact.href}
+                    target={contact.external ? '_blank' : undefined}
+                    rel={contact.external ? 'noopener noreferrer' : undefined}
+                    class="link-quiet break-all text-sm no-underline hover:underline"
+                  >
+                    {contact.value}
+                  </a>
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+    </div>
+
+    <aside class="hidden lg:block">
+      <div class="sticky top-28">
+        <div class="portrait-frame">
+          <Image
+            src={SITE.avatar}
+            alt={`${SITE.nickname} 的头像`}
+            width={640}
+            height={640}
+            format="webp"
+            class="aspect-[4/5] w-full object-cover"
+          />
+        </div>
+        <p class="mt-4 font-serif text-xl">{SITE.nickname}</p>
+        <p class="kicker mt-1.5 !text-[0.5625rem]">Front-end learner</p>
+        <p class="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-faint">
+          记录项目、学习与每天的进步。写给自己，也写给刚好路过的你。
         </p>
-        <p>
-          这个博客用来展示我做过的项目、记录学习心得和每天的进步。内容全部用 Markdown
-          写成，源码放在 GitHub 上。
-        </p>
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="work-link mt-5">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
       </div>
-    </section>
-
-    <section>
-      <h2 class="text-2xl">技能</h2>
-      <ul class="mt-4 flex flex-wrap gap-2">
-        {
-          skills.map((skill) => (
-            <li class="rounded-full border border-border bg-surface px-3 py-1 text-sm text-muted">
-              {skill}
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section>
-      <h2 class="text-2xl">联系方式</h2>
-      <ul class="mt-4 space-y-2.5 text-sm">
-        <li>
-          GitHub：<a
-            href={SITE.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
-          >
-            {SITE.github}
-          </a>
-        </li>
-        <li>
-          邮箱：<a
-            href={`mailto:${SITE.email}`}
-            class="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
-          >
-            {SITE.email}
-          </a>
-        </li>
-        <li>
-          文章订阅：<a
-            href="/rss.xml"
-            class="text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent"
-          >
-            RSS
-          </a>
-        </li>
-      </ul>
-    </section>
+    </aside>
   </div>
 </BaseLayout>
+
+<style>
+  .portrait-frame {
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: 10px 10px 0 var(--accent-soft);
+    rotate: 1deg;
+    transition: rotate 0.6s var(--ease-spring);
+  }
+
+  .portrait-frame:hover {
+    rotate: 0deg;
+  }
+
+  .work-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .work-link:hover {
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .portrait-frame {
+      transition: none;
+    }
+  }
+</style>

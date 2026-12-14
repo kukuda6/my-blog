@@ -1,37 +1,35 @@
 ---
+// Lucian UX/UI Prompt #373 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#373
 import ThemeToggle from './ThemeToggle.astro';
 import { NAV, SITE } from '../consts';
 
 const pathname = Astro.url.pathname;
 const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
-
-const linkClass = (href: string) =>
-  isActive(href)
-    ? 'text-fg underline decoration-accent decoration-[1.5px] underline-offset-[7px]'
-    : 'text-muted transition-colors hover:text-fg';
 ---
 
-<header class="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur-md">
-  <div class="mx-auto flex h-16 max-w-4xl items-center justify-between gap-4 px-5 sm:px-8">
-    <a
-      href="/"
-      class="font-serif text-xl tracking-tight text-fg transition-colors hover:text-accent"
-    >
-      {SITE.nickname}
+<header data-site-header class="site-header sticky top-0 z-40">
+  <div class="container-page flex h-[4.5rem] items-center justify-between gap-4">
+    <a href="/" class="brand group inline-flex items-center gap-3" aria-label={`${SITE.nickname} 首页`}>
+      <span class="font-serif text-[1.45rem] leading-none tracking-[-0.03em] text-fg transition-colors group-hover:text-accent">
+        {SITE.nickname}
+      </span>
+      <span class="hidden h-4 w-px bg-border-strong sm:block" aria-hidden="true"></span>
+      <span class="kicker hidden !text-[0.625rem] sm:block">Personal Blog</span>
     </a>
 
-    <div class="flex items-center gap-2 sm:gap-6">
-      <nav class="hidden sm:block" aria-label="主导航">
-        <ul class="flex items-center gap-6 text-sm">
+    <div class="flex items-center gap-2 sm:gap-3">
+      <nav class="hidden md:block" aria-label="主导航">
+        <ul class="flex items-center gap-4 text-[0.8125rem] lg:gap-6">
           {
-            NAV.map((item) => (
+            NAV.filter((item) => item.href !== '/search').map((item, index) => (
               <li>
                 <a
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  class={linkClass(item.href)}
+                  class:list={['nav-link', isActive(item.href) ? 'is-active' : '']}
                 >
+                  <span class="nav-index hidden lg:inline" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   {item.label}
                 </a>
               </li>
@@ -40,12 +38,34 @@ const linkClass = (href: string) =>
         </ul>
       </nav>
 
+      <button
+        type="button"
+        data-open-palette
+        class="search-pill inline-flex h-10 items-center gap-2 rounded-full border border-border px-2.5 text-[0.8125rem] text-muted transition-colors hover:border-border-strong hover:text-fg sm:px-3"
+        aria-label="打开站内搜索"
+      >
+        <svg
+          class="h-3.5 w-3.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="M16 16l4.5 4.5"></path>
+        </svg>
+        <span class="hidden lg:inline">搜索</span>
+        <kbd data-shortcut class="hidden rounded-[0.3rem] bg-surface-2 px-1.5 py-0.5 font-mono text-[0.625rem] tracking-wide text-muted lg:inline">Ctrl K</kbd>
+      </button>
+
       <ThemeToggle />
 
       <button
-        id="menu-toggle"
         type="button"
-        class="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-border text-muted transition-colors hover:border-accent hover:text-fg sm:hidden"
+        data-menu-toggle
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-border-strong hover:text-fg md:hidden"
         aria-label="打开导航菜单"
         aria-expanded="false"
         aria-controls="mobile-nav"
@@ -65,32 +85,132 @@ const linkClass = (href: string) =>
     </div>
   </div>
 
-  <nav id="mobile-nav" class="hidden border-t border-border sm:hidden" aria-label="移动端导航">
-    <ul class="mx-auto max-w-4xl space-y-1 px-5 py-3 text-sm">
+  <nav id="mobile-nav" class="mobile-nav hidden border-t border-border md:hidden" aria-label="移动端导航">
+    <ul class="container-page grid grid-cols-2 gap-x-4 gap-y-1 py-4 text-sm">
       {
-        NAV.map((item) => (
+        NAV.map((item, index) => (
           <li>
             <a
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
-              class={`block py-2 ${linkClass(item.href)}`}
+              class:list={[
+                'flex items-baseline gap-2.5 rounded-sm px-2 py-2.5 transition-colors',
+                isActive(item.href)
+                  ? 'bg-accent-soft text-accent'
+                  : 'text-muted hover:bg-surface-2 hover:text-fg',
+              ]}
             >
+              <span class="font-mono text-[0.625rem] tracking-[0.14em] opacity-60">
+                {String(index + 1).padStart(2, '0')}
+              </span>
               {item.label}
             </a>
           </li>
         ))
       }
     </ul>
+    <div class="container-page flex items-center justify-between border-t border-border py-3 text-xs text-muted">
+      <span class="font-mono tracking-[0.16em]">ASTRO · MARKDOWN</span>
+      <a href={SITE.github} target="_blank" rel="noopener noreferrer" class="link-quiet">GitHub</a>
+    </div>
   </nav>
 </header>
 
-<script>
-  const toggle = document.getElementById('menu-toggle');
-  const mobileNav = document.getElementById('mobile-nav');
+<style>
+  .site-header {
+    background-color: color-mix(in srgb, var(--bg) 82%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
 
-  toggle?.addEventListener('click', () => {
-    const isHidden = mobileNav?.classList.toggle('hidden') ?? true;
-    toggle.setAttribute('aria-expanded', String(!isHidden));
-    toggle.setAttribute('aria-label', isHidden ? '打开导航菜单' : '关闭导航菜单');
-  });
+  .site-header.is-scrolled {
+    background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+    box-shadow: 0 18px 32px -30px rgb(30 20 10 / 0.5);
+  }
+
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35em;
+    padding-block: 0.35rem;
+    color: var(--muted);
+    transition: color 0.25s ease;
+  }
+
+  .nav-index {
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.06em;
+    opacity: 0.45;
+  }
+
+  /* Lucian #373-1：从左画入、向右退出的下划线 */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.2rem;
+    height: 1.5px;
+    border-radius: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: 100% 50%;
+    transition: transform 0.35s cubic-bezier(0.6, 0, 0.2, 1);
+  }
+
+  .nav-link:hover {
+    color: var(--fg);
+  }
+
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: 0 50%;
+  }
+
+  .nav-link.is-active {
+    color: var(--fg);
+  }
+
+  .nav-link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .mobile-nav {
+    animation: mobile-nav-in 0.35s var(--ease-out);
+    background-color: var(--bg);
+  }
+
+  @keyframes mobile-nav-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-link::after {
+      transition: none;
+    }
+
+    .mobile-nav {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  function updateShortcut() {
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+    document.querySelectorAll<HTMLElement>('[data-shortcut]').forEach((el) => {
+      el.textContent = mac ? '⌘K' : 'Ctrl K';
+    });
+  }
+
+  updateShortcut();
+  document.addEventListener('astro:page-load', updateShortcut);
 </script>

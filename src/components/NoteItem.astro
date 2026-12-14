@@ -7,30 +7,53 @@ interface Props {
   note: Note;
   /** 时间线模式下把日期显示在左侧 */
   showDate?: boolean;
+  /** 最新一条，给圆点加一圈呼吸光 */
+  latest?: boolean;
 }
 
-const { note, showDate = true } = Astro.props;
+const { note, showDate = true, latest = false } = Astro.props;
 const { Content } = await render(note);
 ---
 
-<div class="relative flex flex-col gap-1 sm:flex-row sm:gap-6">
+<div class="note-row group relative flex flex-col gap-1.5 sm:flex-row sm:gap-6" data-reveal>
   {
     showDate && (
       <>
         <span
-          class="absolute -left-[27px] top-[0.6rem] h-[5px] w-[5px] rounded-full bg-border-strong"
+          class:list={[
+            'note-dot absolute -left-[27px] top-[0.55rem] h-[7px] w-[7px] rounded-full border border-bg',
+            latest ? 'bg-accent' : 'bg-border-strong',
+          ]}
           aria-hidden="true"
         />
         <time
           datetime={toISODate(note.data.date)}
-          class="shrink-0 font-mono text-xs leading-6 tracking-wide text-muted sm:w-28"
+          class="shrink-0 font-mono text-[0.6875rem] leading-6 tracking-[0.04em] text-faint sm:w-28"
         >
           {formatDate(note.data.date)}
         </time>
       </>
     )
   }
-  <div class="note-body min-w-0 flex-1 text-fg">
+  <div class="note-body min-w-0 flex-1 text-fg/90 transition-colors duration-300 group-hover:text-fg">
     <Content />
   </div>
 </div>
+
+<style>
+  .note-dot {
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+
+  .note-row:hover .note-dot {
+    background: var(--accent);
+  }
+
+
+  @media (prefers-reduced-motion: reduce) {
+    .note-dot,
+    .note-body {
+      transition: none;
+    }
+  }
+</style>

@@ -25,21 +25,24 @@ const months = [...groups.entries()];
   <PageHeader
     kicker="Notes · 日志"
     title="日志"
-    description={`共 ${notes.length} 条短记录，按月份分组、按时间倒序。`}
+    description={`共 ${notes.length} 条短记录，按月份分组、按时间倒序。都是一些当天觉得值得留下的碎片。`}
+    meta={`${notes.length} NOTES`}
   />
 
-  <div class="mt-10 space-y-12">
+  <div class="mt-12 space-y-14">
     {
       months.map(([month, items]) => (
         <section>
-          <div class="flex items-center gap-4">
-            <h2 class="text-lg">{month}</h2>
+          <div class="flex items-baseline gap-4">
+            <h2 class="text-[1.4rem] leading-none">{month}</h2>
             <span class="h-px flex-1 bg-border" aria-hidden="true" />
-            <span class="font-mono text-xs text-muted">{items.length} 条</span>
+            <span class="font-mono text-[0.625rem] tracking-[0.08em] text-faint">
+              {items.length} 条
+            </span>
           </div>
-          <div class="mt-5 space-y-6 border-l border-border pl-6">
+          <div class="mt-6 space-y-7 border-l border-border pl-6">
             {items.map((note) => (
-              <NoteItem note={note} />
+              <NoteItem note={note} latest={note === notes[0]} />
             ))}
           </div>
         </section>

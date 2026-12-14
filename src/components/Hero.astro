@@ -1,0 +1,542 @@
+---
+// Lucian UX/UI Prompt #216 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#216
+// Lucian UX/UI Prompt #373 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#373
+import { Image } from 'astro:assets';
+import MagneticButton from './MagneticButton.astro';
+import { SITE } from '../consts';
+
+interface Props {
+  postCount: number;
+  projectCount: number;
+  noteCount: number;
+}
+
+const { postCount, projectCount, noteCount } = Astro.props;
+
+const tagline = '写点东西，留个底。';
+const issue = new Intl.DateTimeFormat('en-CA', {
+  year: 'numeric',
+  month: '2-digit',
+  timeZone: 'UTC',
+}).format(new Date()).replace('-', '—');
+
+const stats = [
+  { href: '/blog', value: postCount, label: '文章' },
+  { href: '/projects', value: projectCount, label: '项目' },
+  { href: '/notes', value: noteCount, label: '日志' },
+];
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-meta" data-hero-step style="--d:0">
+    <Image
+      src={SITE.avatar}
+      alt=""
+      width={112}
+      height={112}
+      format="webp"
+      loading="eager"
+      class="h-11 w-11 rounded-full border border-border-strong object-cover lg:hidden"
+    />
+    <span class="kicker">Personal Blog</span>
+    <span class="hidden h-px w-10 bg-border-strong sm:block" aria-hidden="true"></span>
+    <span class="kicker hidden sm:inline">Issue {issue}</span>
+    <span class="flex-1"></span>
+    <a
+      href={SITE.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="kicker hidden items-center gap-1.5 transition-colors hover:text-accent sm:inline-flex"
+    >
+      GitHub
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1 id="hero-title" class="hero-title" aria-label={`${SITE.nickname}。${tagline}`}>
+        <span class="hero-line hero-line-name" aria-hidden="true">
+          <span class="hero-mask"><span class="hero-word" style="--d:120">{SITE.nickname}</span></span>
+        </span>
+        <span class="hero-line hero-line-tag" aria-hidden="true">
+          {
+            [...tagline].map((char, index) => (
+              <span class="hero-mask">
+                <span class="hero-word" style={`--d:${260 + index * 55}`}>
+                  {char}
+                </span>
+              </span>
+            ))
+          }
+        </span>
+      </h1>
+
+      <p class="hero-bio" data-hero-step style="--d:700">
+        {SITE.bio}
+        建这个博客，是为了把学过的东西讲清楚，也留给未来的自己。
+      </p>
+
+      <div class="hero-actions" data-hero-step style="--d:820">
+        <MagneticButton href="/blog" label="开始阅读" doneLabel="翻开文章" liveLabel="正在打开文章" />
+        <a href="/projects" class="hero-secondary">
+          看看项目
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <figure class="hero-figure" data-hero-step style="--d:940">
+      <div class="hero-portrait">
+        <Image
+          src={SITE.avatar}
+          alt={`${SITE.nickname} 的头像`}
+          width={640}
+          height={640}
+          format="webp"
+          loading="eager"
+          class="h-full w-full object-cover"
+        />
+      </div>
+      <figcaption class="hero-caption">
+        <span>FIG. 01</span>
+        <span>{SITE.nickname} · 2026</span>
+      </figcaption>
+
+      <div class="hero-stamp" aria-hidden="true">
+        <svg viewBox="0 0 120 120">
+          <defs>
+            <path id="hero-stamp-path" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"></path>
+          </defs>
+          <text>
+            <textPath href="#hero-stamp-path" startOffset="0">
+              PERSONAL BLOG · W.W · 记录 · 项目 · 写作 · EST. 2026 ·
+            </textPath>
+          </text>
+          <path d="M60 51v18M51 60h18" class="hero-stamp-plus"></path>
+        </svg>
+      </div>
+    </figure>
+  </div>
+
+  <div class="hero-foot" data-hero-step style="--d:1060">
+    <div class="hero-stats">
+      {
+        stats.map((stat) => (
+          <a href={stat.href} class="hero-stat">
+            <span class="hero-stat-value">{String(stat.value).padStart(2, '0')}</span>
+            <span class="hero-stat-label">{stat.label}</span>
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="hero-links">
+      <a href="/rss.xml" class="hero-link">RSS</a>
+      <span aria-hidden="true" class="hero-link-dot">·</span>
+      <a href={`mailto:${SITE.email}`} class="hero-link">{SITE.email}</a>
+    </div>
+
+    <a href="#selected-work" class="hero-scroll">
+      <span>Scroll</span>
+      <span class="hero-scroll-line" aria-hidden="true"></span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-top: 0.5rem;
+  }
+
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding-bottom: 1.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    padding-top: clamp(2.5rem, 7vw, 5.5rem);
+    padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  @media (min-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.7fr);
+      gap: 4rem;
+      align-items: center;
+    }
+  }
+
+  .hero-title {
+    margin: 0;
+  }
+
+  .hero-line {
+    display: block;
+  }
+
+  .hero-line-name {
+    font-size: clamp(4.4rem, 10.5vw, 8.2rem);
+    line-height: 0.86;
+    letter-spacing: -0.055em;
+    font-weight: 600;
+  }
+
+  .hero-line-tag {
+    margin-top: clamp(1rem, 2vw, 1.6rem);
+    font-size: clamp(1.35rem, 3.1vw, 2.1rem);
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+
+  .hero-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.09em;
+    margin-bottom: -0.09em;
+  }
+
+  .hero-word {
+    display: inline-block;
+  }
+
+  .hero-bio {
+    max-width: 34rem;
+    margin-top: clamp(1.6rem, 3vw, 2.2rem);
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    line-height: 1.85;
+    color: var(--muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem 2rem;
+    margin-top: clamp(1.9rem, 3vw, 2.6rem);
+  }
+
+  /* Lucian #373-5：圆点拉成一条线 */
+  .hero-secondary {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .hero-secondary::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--accent);
+    transition: width 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .hero-secondary:hover,
+  .hero-secondary:focus-visible {
+    color: var(--fg);
+  }
+
+  .hero-secondary:hover::after,
+  .hero-secondary:focus-visible::after {
+    width: 100%;
+  }
+
+  .hero-figure {
+    display: none;
+    position: relative;
+    margin: 0;
+    justify-self: end;
+    width: 100%;
+    max-width: 19rem;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-figure {
+      display: block;
+    }
+  }
+
+  .hero-portrait {
+    padding: 0.55rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 14px 14px 0 var(--accent-soft), var(--shadow-card);
+    rotate: 1.1deg;
+    transition: rotate 0.7s var(--ease-spring), box-shadow 0.5s ease;
+  }
+
+  .hero-portrait img {
+    display: block;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    filter: saturate(0.92) contrast(1.02);
+  }
+
+  .hero-figure:hover .hero-portrait {
+    rotate: 0deg;
+    box-shadow: 8px 8px 0 var(--accent-soft), var(--shadow-card);
+  }
+
+  .hero-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .hero-stamp {
+    position: absolute;
+    left: -2.1rem;
+    bottom: -2.2rem;
+    width: 6.4rem;
+    height: 6.4rem;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+  }
+
+  .hero-stamp svg {
+    width: 100%;
+    height: 100%;
+    animation: hero-stamp-spin 26s linear infinite;
+    overflow: visible;
+  }
+
+  .hero-stamp text {
+    font-family: var(--font-mono);
+    font-size: 8.2px;
+    letter-spacing: 1.4px;
+    fill: currentColor;
+    text-transform: uppercase;
+  }
+
+  .hero-stamp-plus {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  @keyframes hero-stamp-spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+
+  .hero-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .hero-stats {
+    display: flex;
+    align-items: stretch;
+    gap: clamp(1.25rem, 3.5vw, 2.6rem);
+  }
+
+  .hero-stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    text-decoration: none;
+    color: var(--fg);
+  }
+
+  .hero-stat-value {
+    font-family: var(--font-mono);
+    font-size: 1.35rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.25s ease;
+  }
+
+  .hero-stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .hero-stat:hover .hero-stat-value {
+    color: var(--accent);
+  }
+
+  .hero-links {
+    display: none;
+    align-items: center;
+    gap: 0.65rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  @media (min-width: 640px) {
+    .hero-links {
+      display: flex;
+    }
+  }
+
+  .hero-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .hero-link:hover {
+    color: var(--accent);
+  }
+
+  .hero-link-dot {
+    color: var(--border-strong);
+  }
+
+  .hero-scroll {
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--faint);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  @media (min-width: 768px) {
+    .hero-scroll {
+      display: inline-flex;
+    }
+  }
+
+  .hero-scroll:hover {
+    color: var(--accent);
+  }
+
+  .hero-scroll-line {
+    display: block;
+    width: 3.2rem;
+    height: 1px;
+    background: var(--border-strong);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-scroll-line::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    transform: translateX(-100%);
+    animation: hero-scroll-sweep 2.4s var(--ease-out) infinite;
+  }
+
+  @keyframes hero-scroll-sweep {
+    0% {
+      transform: translateX(-100%);
+    }
+    55%,
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  /* 入场：Lucian #216 的错峰节奏 */
+  .js .hero [data-hero-step] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.55s var(--ease-out),
+      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--d) * 1ms);
+  }
+
+  .js .hero-meta[data-hero-step] {
+    transform: translateY(-12px);
+  }
+
+  .js .hero-word {
+    transform: translateY(105%);
+    transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--d) * 1ms);
+  }
+
+  .js .hero.is-in [data-hero-step] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .hero.is-in .hero-word {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .hero [data-hero-step],
+    .js .hero-word {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .hero-stamp svg,
+    .hero-scroll-line::after {
+      animation: none;
+    }
+
+    .hero-portrait {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function playHero() {
+    document.querySelectorAll<HTMLElement>('.hero:not(.is-in)').forEach((hero) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => hero.classList.add('is-in'));
+      });
+      window.setTimeout(() => hero.classList.add('is-in'), 1200);
+    });
+  }
+
+  playHero();
+  document.addEventListener('astro:page-load', playHero);
+</script>

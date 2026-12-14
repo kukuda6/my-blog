@@ -28,24 +28,28 @@ const { tag, posts, notes } = Astro.props;
 const total = posts.length + notes.length;
 ---
 
-<BaseLayout title={`标签：${tag}`} description={`与「${tag}」相关的文章和日志，共 ${total} 条。`}>
-  <a
-    href="/tags"
-    class="kicker inline-flex items-center gap-1.5 transition-colors hover:text-accent"
-  >
+<BaseLayout title={`标签：${tag}`} description={`与「${tag}」相关的文章和日志，共 ${total} 条。`} searchable={false}>
+  <a href="/tags" class="kicker inline-flex items-center gap-1.5 transition-colors hover:text-accent">
     ← 全部标签
   </a>
 
-  <div class="mt-4">
-    <PageHeader kicker="Tag · 标签" title={`#${tag}`} description={`共 ${total} 条内容。`} />
+  <div class="mt-5">
+    <PageHeader
+      kicker="Tag · 标签"
+      title={`#${tag}`}
+      description={`共 ${total} 条内容，其中 ${posts.length} 篇文章、${notes.length} 条日志。`}
+      meta={`${String(total).padStart(2, '0')} ITEMS`}
+    />
   </div>
 
   {
     posts.length > 0 && (
-      <section class="mt-10">
+      <section class="mt-10" aria-labelledby="tag-posts">
         <div class="flex items-baseline justify-between gap-3">
-          <h2 class="text-lg">文章</h2>
-          <span class="font-mono text-xs text-muted">{posts.length} 篇</span>
+          <h2 id="tag-posts" class="text-[1.4rem]">
+            文章
+          </h2>
+          <span class="font-mono text-[0.625rem] tracking-[0.08em] text-faint">{posts.length} 篇</span>
         </div>
         <div class="mt-4">
           {posts.map((post) => (
@@ -58,12 +62,16 @@ const total = posts.length + notes.length;
 
   {
     notes.length > 0 && (
-      <section class="mt-10">
+      <section class="mt-14" aria-labelledby="tag-notes">
         <div class="flex items-baseline justify-between gap-3 border-t border-border pt-5">
-          <h2 class="text-lg">日志</h2>
-          <span class="font-mono text-xs text-muted">{notes.length} 条</span>
+          <h2 id="tag-notes" class="text-[1.4rem]">
+            日志
+          </h2>
+          <span class="font-mono text-[0.625rem] tracking-[0.08em] text-faint">
+            {notes.length} 条
+          </span>
         </div>
-        <div class="mt-5 space-y-6 border-l border-border pl-6" data-pagefind-ignore>
+        <div class="mt-6 space-y-7 border-l border-border pl-6" data-pagefind-ignore>
           {notes.map((note) => (
             <NoteItem note={note} />
           ))}

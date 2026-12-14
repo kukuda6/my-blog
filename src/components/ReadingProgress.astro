@@ -1,23 +1,31 @@
 ---
 // 文章顶部的阅读进度条
 ---
-<div class="fixed inset-x-0 top-0 z-50 h-0.5" aria-hidden="true">
-  <div id="reading-progress" class="h-full w-full origin-left scale-x-0 bg-accent"></div>
+<div class="fixed inset-x-0 top-0 z-50 h-[2px]" aria-hidden="true">
+  <div
+    data-reading-progress
+    class="h-full w-full origin-left scale-x-0 bg-[linear-gradient(90deg,var(--accent),var(--accent-2))]"
+  >
+  </div>
 </div>
 
 <script>
-  const bar = document.getElementById('reading-progress');
+  const readingWindow = window as Window & { __readingBar?: boolean };
 
-  if (bar) {
-    const update = () => {
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      bar.style.transform = `scaleX(${ratio})`;
-    };
-
-    update();
-    document.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+  function tickReadingBar() {
+    const bar = document.querySelector<HTMLElement>('[data-reading-progress]');
+    if (!bar) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = `scaleX(${ratio})`;
   }
+
+  if (!readingWindow.__readingBar) {
+    readingWindow.__readingBar = true;
+    window.addEventListener('scroll', tickReadingBar, { passive: true });
+    window.addEventListener('resize', tickReadingBar);
+  }
+
+  tickReadingBar();
+  document.addEventListener('astro:page-load', tickReadingBar);
 </script>

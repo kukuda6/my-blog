@@ -1,65 +1,357 @@
 ---
+// Lucian UX/UI Prompt #058 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#058
 import type { MarkdownHeading } from 'astro';
 
 interface Props {
   headings: MarkdownHeading[];
+  minutes: number;
 }
 
-const { headings } = Astro.props;
+const { headings, minutes } = Astro.props;
 const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 ---
 
 {
   items.length > 0 && (
-    <nav aria-label="文章目录" class="lg:sticky lg:top-24" data-toc>
-      <p class="kicker mb-4">目录 · Contents</p>
-      <ul class="border-l border-border text-sm">
-        {items.map((heading) => (
-          <li>
-            <a
-              href={`#${heading.slug}`}
-              class={`-ml-0.5 block border-l-2 border-transparent py-1 pr-2 text-muted transition-colors hover:text-fg ${
-                heading.depth === 3 ? 'pl-7' : 'pl-4'
-              }`}
-            >
-              {heading.text}
-            </a>
-          </li>
-        ))}
-      </ul>
+    <nav class="toc" aria-label="文章目录" data-toc>
+      <div class="toc-head">
+        <div>
+          <p class="kicker">Contents</p>
+          <p class="toc-title">目录</p>
+        </div>
+
+        <span
+          class="toc-ring"
+          role="progressbar"
+          aria-label="阅读进度"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          data-toc-ring
+        >
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <circle class="toc-ring-track" cx="24" cy="24" r="20"></circle>
+            <circle class="toc-ring-value" cx="24" cy="24" r="20" pathLength="100"></circle>
+          </svg>
+          <span data-toc-percent aria-hidden="true">0%</span>
+          <i class="toc-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8"></path></svg>
+          </i>
+        </span>
+      </div>
+
+      <div class="toc-meta">
+        <span data-toc-time>约 {minutes} 分钟</span>
+        <span data-toc-status>READING</span>
+      </div>
+
+      <div class="toc-list-wrap">
+        <span class="toc-pill" data-toc-pill aria-hidden="true"></span>
+        <ul class="toc-list">
+          {items.map((heading) => (
+            <li>
+              <a
+                href={`#${heading.slug}`}
+                data-toc-link
+                class={heading.depth === 3 ? 'is-sub' : ''}
+              >
+                {heading.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <p class="toc-done">读完了 · 谢谢</p>
     </nav>
   )
 }
 
-<script>
-  const nav = document.querySelector<HTMLElement>('[data-toc]');
-
-  if (nav) {
-    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
-    const headings = links
-      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
-      .filter((el): el is HTMLElement => el !== null);
-
-    const setActive = (id: string | null) => {
-      for (const link of links) {
-        const active = id !== null && decodeURIComponent(link.hash.slice(1)) === id;
-        link.classList.toggle('border-accent', active);
-        link.classList.toggle('text-fg', active);
-        link.classList.toggle('font-medium', active);
-        link.classList.toggle('text-muted', !active);
-      }
-    };
-
-    const update = () => {
-      let current: string | null = null;
-      for (const heading of headings) {
-        if (heading.getBoundingClientRect().top <= 120) current = heading.id;
-      }
-      setActive(current);
-    };
-
-    update();
-    document.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
+<style>
+  .toc {
+    position: sticky;
+    top: 6.5rem;
+    padding: 1.2rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--surface) 68%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-card);
   }
+
+  .toc-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .toc-title {
+    margin-top: 0.3rem;
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+
+  .toc-ring {
+    position: relative;
+    width: 3rem;
+    height: 3rem;
+    flex: none;
+  }
+
+  .toc-ring svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .toc-ring circle {
+    fill: none;
+    stroke-width: 4;
+  }
+
+  .toc-ring-track {
+    stroke: var(--border);
+  }
+
+  .toc-ring-value {
+    stroke: var(--accent);
+    stroke-linecap: round;
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - var(--toc-p, 0) * 100);
+    transition: stroke-dashoffset 0.25s linear, stroke 0.4s ease;
+  }
+
+  .toc-ring > span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: -0.02em;
+    color: var(--muted);
+    transition: opacity 0.3s ease, transform 0.4s var(--ease-spring);
+  }
+
+  .toc-check {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--success);
+    opacity: 0;
+    transform: scale(0.4);
+    transition: opacity 0.3s ease, transform 0.5s var(--ease-spring);
+    font-style: normal;
+  }
+
+  .toc-check svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    transform: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .toc.is-done .toc-ring-value {
+    stroke: var(--success);
+  }
+
+  .toc.is-done .toc-ring > span {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+
+  .toc.is-done .toc-check {
+    opacity: 1;
+    transform: none;
+  }
+
+  .toc-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.9rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+    color: var(--faint);
+  }
+
+  .toc-list-wrap {
+    position: relative;
+    margin-top: 0.75rem;
+  }
+
+  .toc-pill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 2px;
+    height: 1rem;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0;
+    transform: translateY(var(--pill-y, 0));
+    transition:
+      transform 0.45s var(--ease-spring),
+      height 0.45s var(--ease-spring),
+      opacity 0.25s ease;
+  }
+
+  .toc-pill.is-on {
+    opacity: 1;
+  }
+
+  .toc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--border);
+  }
+
+  .toc-list a {
+    display: block;
+    padding: 0.42rem 0.5rem 0.42rem 0.85rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.25s ease, transform 0.3s var(--ease-out);
+  }
+
+  .toc-list a.is-sub {
+    padding-left: 1.6rem;
+    font-size: 0.75rem;
+    color: var(--faint);
+  }
+
+  .toc-list a:hover {
+    color: var(--fg);
+  }
+
+  .toc-list a.is-active {
+    color: var(--fg);
+    font-weight: 500;
+    transform: translateX(2px);
+  }
+
+  .toc-done {
+    margin-top: 0.9rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+    color: var(--success);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.4s ease, transform 0.5s var(--ease-spring);
+  }
+
+  .toc.is-done .toc-done {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toc-ring-value,
+    .toc-ring > span,
+    .toc-check,
+    .toc-pill,
+    .toc-list a,
+    .toc-done {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function mountToc() {
+    document.querySelectorAll<HTMLElement>('[data-toc]:not([data-toc-ready])').forEach((nav) => {
+      nav.dataset.tocReady = '1';
+
+      const links = [...nav.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+      const headings = links
+        .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+        .filter((el): el is HTMLElement => el !== null);
+      const ring = nav.querySelector<HTMLElement>('[data-toc-ring]')!;
+      const percent = nav.querySelector<HTMLElement>('[data-toc-percent]')!;
+      const time = nav.querySelector<HTMLElement>('[data-toc-time]')!;
+      const status = nav.querySelector<HTMLElement>('[data-toc-status]')!;
+      const pill = nav.querySelector<HTMLElement>('[data-toc-pill]')!;
+      const list = nav.querySelector<HTMLElement>('.toc-list')!;
+      if (!ring || !percent || !time || !status || !pill || !list) return;
+
+      const total = Number.parseInt(time.textContent?.match(/\d+/)?.[0] ?? '1', 10) || 1;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let frame = 0;
+
+      function setActive(index: number) {
+        links.forEach((link, i) => link.classList.toggle('is-active', i === index));
+        if (index < 0) {
+          pill.classList.remove('is-on');
+          return;
+        }
+        const link = links[index];
+        const listBox = list.getBoundingClientRect();
+        const linkBox = link.getBoundingClientRect();
+        pill.style.setProperty('--pill-y', `${linkBox.top - listBox.top}px`);
+        pill.style.height = `${linkBox.height}px`;
+        pill.classList.add('is-on');
+      }
+
+      function sync() {
+        frame = 0;
+        if (!nav.isConnected) return;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+
+        nav.style.setProperty('--toc-p', progress.toFixed(4));
+        ring.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+        percent.textContent = `${Math.round(progress * 100)}%`;
+        nav.classList.toggle('is-done', progress > 0.985);
+
+        const left = Math.max(0, Math.ceil(total * (1 - progress)));
+        time.textContent = progress < 0.02 ? `约 ${total} 分钟` : left > 0 ? `剩 ${left} 分钟` : '读完了';
+        status.textContent = progress > 0.985 ? 'FINISHED' : progress > 0.66 ? 'ALMOST' : 'READING';
+
+        let active = 0;
+        headings.forEach((heading, i) => {
+          if (heading.getBoundingClientRect().top <= 140) active = i;
+        });
+        if (progress > 0.985) active = headings.length - 1;
+        setActive(active);
+      }
+
+      function onScroll() {
+        if (frame) return;
+        frame = requestAnimationFrame(sync);
+      }
+
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      document.addEventListener('astro:before-swap', () => {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+        if (frame) cancelAnimationFrame(frame);
+      });
+
+      if (reduced) nav.classList.add('toc-reduced');
+      sync();
+    });
+  }
+
+  mountToc();
+  document.addEventListener('astro:page-load', mountToc);
 </script>

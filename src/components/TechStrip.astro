@@ -1,0 +1,235 @@
+---
+// Lucian UX/UI Prompt #421 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#421
+const tools = [
+  { name: 'Astro', glyph: '<path d="M9 2.5 15 14H3z" fill="currentColor"/><path d="M9 14v2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>' },
+  { name: 'TypeScript', glyph: '<rect x="3" y="3" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 7h6M9 7v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' },
+  { name: 'React', glyph: '<circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="13.6" cy="4.4" r="2" fill="currentColor"/>' },
+  { name: 'Vue', glyph: '<path d="M2.5 4h4L9 8l2.5-4h4L9 15z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' },
+  { name: 'Tailwind CSS', glyph: '<path d="M2 11c1.5-3 3.5-4.5 6-4.5S11 8 12.5 8 15 7 16 5.5c-1.5 3-3.5 4.5-6 4.5S7 11 5.5 11 3 11.5 2 13z" fill="currentColor"/>' },
+  { name: 'Markdown', glyph: '<rect x="2" y="5" width="14" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 11V7.5L7 10l2-2.5V11M12 7.5V10m0 0-1.2-1.2M12 10l1.2-1.2" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>' },
+  { name: 'Git', glyph: '<circle cx="9" cy="3.6" r="1.8" fill="currentColor"/><circle cx="9" cy="14.4" r="1.8" fill="currentColor"/><circle cx="4.2" cy="9" r="1.8" fill="currentColor"/><path d="M9 5.4v7.2M9 9h4.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' },
+  { name: 'Vite', glyph: '<path d="M9 2 15 4l-6 12L3 4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 6.5 7.3 9.5h3.4L9 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>' },
+];
+---
+
+<section class="tech" aria-label="常用工具">
+  <div class="tech-caption kicker">Toolbox · 常用工具</div>
+  <div class="tech-marquee" data-tech-marquee>
+    <div class="tech-track" data-tech-track>
+      {
+        [false, true].map((hidden) => (
+          <ul class="tech-list" aria-hidden={hidden ? 'true' : undefined} aria-label={hidden ? undefined : '常用工具列表'}>
+            {tools.map((tool, index) => (
+              <li class={`tech-item t${index + 1}`}>
+                <svg viewBox="0 0 18 18" aria-hidden="true" set:html={tool.glyph} />
+                <span>{tool.name}</span>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .tech {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tech-caption {
+    flex: none;
+    white-space: nowrap;
+    color: var(--faint);
+  }
+
+  .tech-marquee {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  }
+
+  .tech-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+  }
+
+  .tech-list {
+    display: flex;
+    align-items: center;
+    gap: 2.1rem;
+    margin: 0;
+    padding: 0 1.05rem;
+    list-style: none;
+  }
+
+  .tech-item {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 3.2rem;
+    color: var(--muted);
+    white-space: nowrap;
+    opacity: 0.78;
+    transition:
+      opacity 0.35s var(--ease-out),
+      color 0.35s ease,
+      transform 0.45s var(--ease-spring);
+  }
+
+  .tech-item svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    flex: none;
+  }
+
+  .tech-item span {
+    font-size: 0.95rem;
+    line-height: 1;
+  }
+
+  .tech-marquee:hover .tech-item {
+    opacity: 0.3;
+  }
+
+  .tech-marquee .tech-item:hover {
+    opacity: 1;
+    color: var(--fg);
+    transform: scale(1.05);
+  }
+
+  .t1 span {
+    font-weight: 750;
+    letter-spacing: -0.03em;
+  }
+
+  .t2 span {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .t3 span {
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .t4 span {
+    font-style: italic;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  .t5 span {
+    font-family: var(--font-serif);
+    font-size: 1.02rem;
+    font-weight: 600;
+  }
+
+  .t6 span {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+  }
+
+  .t7 span {
+    font-weight: 800;
+    letter-spacing: -0.04em;
+  }
+
+  .t8 span {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.02rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 767px) {
+    .tech {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+      padding-block: 0.8rem;
+    }
+
+    .tech-marquee {
+      width: 100%;
+    }
+
+    .tech-item {
+      height: 2.7rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tech-item {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  function mountTechStrip() {
+    document.querySelectorAll<HTMLElement>('[data-tech-marquee]:not([data-tech-ready])').forEach((marquee) => {
+      marquee.dataset.techReady = '1';
+      const track = marquee.querySelector<HTMLElement>('[data-tech-track]')!;
+      if (!track) return;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let x = 0;
+      let speed = 26;
+      let target = 26;
+      let last = 0;
+      let half = 0;
+      let raf = 0;
+
+      const enter = () => {
+        target = 0;
+      };
+      const leave = () => {
+        target = 26;
+      };
+      marquee.addEventListener('pointerenter', enter);
+      marquee.addEventListener('pointerleave', leave);
+
+      function frame(now: number) {
+        if (!marquee.isConnected) return;
+
+        const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+        last = now;
+        if (!half) {
+          const first = track.querySelector<HTMLElement>('.tech-list');
+          half = first?.offsetWidth ?? 0;
+        }
+
+        speed += (target - speed) * Math.min(1, dt * 3.2);
+        x -= speed * dt;
+        if (half && x <= -half) x += half;
+        track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
+        raf = requestAnimationFrame(frame);
+      }
+
+      if (!reduced.matches) {
+        raf = requestAnimationFrame(frame);
+      }
+
+      document.addEventListener('astro:before-swap', () => {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+      });
+    });
+  }
+
+  mountTechStrip();
+  document.addEventListener('astro:page-load', mountTechStrip);
+</script>

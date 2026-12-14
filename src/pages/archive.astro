@@ -16,35 +16,49 @@ for (const post of posts) {
 const years = [...byYear.entries()].sort((a, b) => b[0] - a[0]);
 ---
 
-<BaseLayout title="归档" description="按年份归档的全部文章。">
+<BaseLayout title="归档" description="按年份归档的全部文章。" searchable={false}>
   <PageHeader
     kicker="Archive · 归档"
     title="归档"
-    description={`共 ${posts.length} 篇文章，按年份分组。`}
+    description={`共 ${posts.length} 篇文章，按年份分组。像翻一本按时间装订的小册子。`}
+    meta={`${posts.length} ESSAYS`}
   />
 
-  <div class="mt-10 space-y-12">
+  <div class="mt-12 space-y-16">
     {
       years.map(([year, items]) => (
-        <section>
-          <div class="flex items-baseline justify-between gap-3 border-b border-border pb-3">
-            <h2 class="text-2xl tabular-nums">{year}</h2>
-            <span class="font-mono text-xs text-muted">{items.length} 篇</span>
+        <section class="grid gap-6 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-10">
+          <div class="sm:sticky sm:top-28 sm:self-start">
+            <h2 class="font-serif text-5xl leading-none tracking-[-0.04em] text-border-strong tabular-nums sm:text-6xl">
+              {year}
+            </h2>
+            <p class="kicker mt-3 !text-[0.625rem]">{items.length} 篇</p>
           </div>
 
-          <ul data-pagefind-ignore>
+          <ul class="border-t border-border" data-pagefind-ignore>
             {items.map((post) => (
-              <li class="flex items-baseline gap-4 py-3">
-                <time datetime={toISODate(post.data.date)} class="w-20 shrink-0 font-mono text-xs text-muted">
-                  {formatDay(post.data.date)}
-                </time>
-                <a href={`/blog/${post.id}`} class="min-w-0 font-serif text-base leading-snug transition-colors hover:text-accent">
-                  {post.data.title}
+              <li class="group border-b border-border">
+                <a
+                  href={`/blog/${post.id}`}
+                  class="flex items-baseline gap-4 py-4"
+                >
+                  <time
+                    datetime={toISODate(post.data.date)}
+                    class="w-[4.5rem] shrink-0 font-mono text-[0.6875rem] tracking-[0.04em] text-faint"
+                  >
+                    {formatDay(post.data.date)}
+                  </time>
+                  <span class="min-w-0 font-serif text-[1.05rem] leading-snug transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent sm:text-lg">
+                    {post.data.title}
+                  </span>
+                  <span
+                    class="hidden flex-1 border-b border-dotted border-border-strong/60 sm:block"
+                    aria-hidden="true"
+                  ></span>
+                  <span class="hidden shrink-0 font-mono text-[0.625rem] tracking-[0.04em] text-faint sm:block">
+                    {readingTime(post.body)}
+                  </span>
                 </a>
-                <span class="hidden flex-1 border-b border-dotted border-border-strong/70 sm:block" aria-hidden="true" />
-                <span class="hidden shrink-0 font-mono text-xs text-muted sm:block">
-                  {readingTime(post.body)}
-                </span>
               </li>
             ))}
           </ul>

@@ -5,11 +5,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Comments from '../../components/Comments.astro';
 import PrevNext from '../../components/PrevNext.astro';
 import ReadingProgress from '../../components/ReadingProgress.astro';
+import RelativeTime from '../../components/RelativeTime.astro';
 import TableOfContents from '../../components/TableOfContents.astro';
 import TagList from '../../components/TagList.astro';
-import RelativeTime from '../../components/RelativeTime.astro';
+import { SITE } from '../../consts';
 import { getPosts, type Post } from '../../utils/content';
-import { formatDateDot, readingTime, toISODate } from '../../utils/format';
+import { formatDateDot, readingMinutes, toISODate } from '../../utils/format';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -32,7 +33,7 @@ interface Props {
 const { post, prev, next } = Astro.props;
 const { Content, headings } = await render(post);
 const { title, date, summary, tags, cover } = post.data;
-const minutes = readingTime(post.body);
+const minutes = readingMinutes(post.body);
 
 const toNeighbor = (entry: Post | null) =>
   entry ? { href: `/blog/${entry.id}`, title: entry.data.title } : null;
@@ -47,37 +48,64 @@ const toNeighbor = (entry: Post | null) =>
 >
   <ReadingProgress />
 
-  <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_13rem] lg:gap-14">
+  <div class="lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-14">
     <article class="min-w-0">
-      <header class="border-b border-border pb-8">
-        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs tracking-wide text-muted">
-          <time datetime={toISODate(date)}>{formatDateDot(date)}</time>
-          <span aria-hidden="true">·</span>
-          <RelativeTime date={date} />
-          <span aria-hidden="true">·</span>
-          <span>{minutes}</span>
+      <header class="border-b border-border pb-8 sm:pb-10" data-reveal data-pagefind-ignore>
+        <div class="flex items-center gap-3">
+          <span class="kicker flex items-center gap-2.5">
+            <span class="inline-block h-1.5 w-1.5 rotate-45 bg-accent" aria-hidden="true"></span>
+            Essay · 文章
+          </span>
+          <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
+          <time datetime={toISODate(date)} class="kicker !text-[0.625rem]">
+            {formatDateDot(date)}
+          </time>
         </div>
 
-        <h1 class="mt-4 text-3xl leading-tight tracking-tight sm:text-[2.6rem] sm:leading-[1.18]">
+        <h1 class="mt-5 text-[2.4rem] leading-[1.08] tracking-[-0.035em] sm:text-[3.4rem]">
           {title}
         </h1>
-        <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{summary}</p>
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{summary}</p>
 
         <div class="mt-6">
           <TagList tags={tags} />
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-5">
+          <span class="inline-flex items-center gap-2.5">
+            <Image
+              src={SITE.avatar}
+              alt=""
+              width={56}
+              height={56}
+              format="webp"
+              class="h-7 w-7 rounded-full border border-border object-cover"
+            />
+            <span class="text-sm text-fg">{SITE.nickname}</span>
+          </span>
+          <span class="h-3 w-px bg-border" aria-hidden="true"></span>
+          <span class="kicker !text-[0.625rem]"><RelativeTime date={date} /></span>
+          <span class="kicker !text-[0.625rem]">约 {minutes} 分钟</span>
+          <span class="kicker !text-[0.625rem]">Astro · Markdown</span>
         </div>
       </header>
 
       {
         cover && (
-          <Image
-            src={cover}
-            alt={`${title} 的封面图`}
-            format="webp"
-            loading="lazy"
-            decoding="async"
-            class="mt-8 w-full rounded-sm border border-border"
-          />
+          <figure class="mt-8" data-pagefind-ignore>
+            <Image
+              src={cover}
+              alt={`${title} 的封面图`}
+              format="webp"
+              loading="lazy"
+              decoding="async"
+              class="w-full rounded-xl border border-border"
+            />
+            <figcaption class="mt-3 flex items-center justify-between gap-4 font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-faint">
+              <span>FIG. 02 — 封面</span>
+              <span>{SITE.nickname}</span>
+            </figcaption>
+          </figure>
         )
       }
 
@@ -90,8 +118,8 @@ const toNeighbor = (entry: Post | null) =>
       <Comments />
     </article>
 
-    <aside class="hidden lg:block">
-      <TableOfContents headings={headings} />
+    <aside class="hidden pt-2 lg:block">
+      <TableOfContents headings={headings} minutes={minutes} />
     </aside>
   </div>
 </BaseLayout>

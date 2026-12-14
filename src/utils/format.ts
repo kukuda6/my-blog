@@ -43,13 +43,16 @@ export function toISODate(date: Date): string {
 
 const CJK = /[\u3400-\u9fff\uf900-\ufaff]/g;
 
-/** 按中文阅读速度估算阅读时长（每分钟约 400 字） */
-export function readingTime(body: string | undefined): string {
+/** 按中文阅读速度估算阅读分钟数（每分钟约 400 字） */
+export function readingMinutes(body: string | undefined): number {
   const text = (body ?? '')
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ');
   const cjkCount = (text.match(CJK) ?? []).length;
   const wordCount = (text.replace(CJK, ' ').match(/[A-Za-z0-9_]+/g) ?? []).length;
-  const minutes = Math.max(1, Math.round((cjkCount + wordCount * 1.5) / 400));
-  return `约 ${minutes} 分钟`;
+  return Math.max(1, Math.round((cjkCount + wordCount * 1.5) / 400));
+}
+
+export function readingTime(body: string | undefined): string {
+  return `约 ${readingMinutes(body)} 分钟`;
 }

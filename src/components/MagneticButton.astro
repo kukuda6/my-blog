@@ -1,0 +1,273 @@
+---
+// Lucian UX/UI Prompt #002 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#002
+interface Props {
+  href: string;
+  label: string;
+  doneLabel?: string;
+  liveLabel?: string;
+}
+
+const { href, label, doneLabel = '正在前往', liveLabel = '正在打开页面' } = Astro.props;
+---
+
+<div class="ux u002" data-state="idle" data-live-label={liveLabel}>
+  <span class="u002-glow" aria-hidden="true"></span>
+  <div class="u002-mag">
+    <a class="u002-btn" href={href}>
+      <span class="u002-fill" aria-hidden="true"></span>
+      <span class="u002-txt">
+        <span>{label}</span>
+        <span aria-hidden="true">{doneLabel}</span>
+      </span>
+      <span class="u002-orb" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+        <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6"></path></svg>
+      </span>
+    </a>
+  </div>
+  <span class="u002-live" aria-live="polite"></span>
+</div>
+
+<style>
+  .u002 {
+    --btn-bg: var(--fg);
+    --btn-fg: var(--bg);
+    --blob: linear-gradient(135deg, #e0a06e, #bf6a3e 55%, #8c3a22);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.6rem;
+    padding-right: 0.6rem;
+  }
+
+  .u002-mag {
+    transition: translate 0.9s var(--ease-spring);
+  }
+
+  .u002-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    height: 76px;
+    padding: 0 10px 0 32px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    overflow: hidden;
+    isolation: isolate;
+    text-decoration: none;
+    box-shadow: 0 24px 40px -24px rgb(40 24 12 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.06);
+    transition: transform 0.6s var(--ease-spring), box-shadow 0.6s var(--ease-out);
+  }
+
+  .u002-btn:hover {
+    box-shadow: 0 30px 52px -22px rgb(140 58 34 / 0.55), 0 0 0 1px transparent;
+  }
+
+  .u002-btn:active {
+    transform: scale(0.96);
+  }
+
+  .u002-btn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 5px;
+  }
+
+  .u002-fill {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--blob);
+    clip-path: circle(28px at calc(100% - 38px) 50%);
+    transition: clip-path 0.8s var(--ease-out);
+  }
+
+  .u002-btn:hover .u002-fill,
+  .u002-btn:focus-visible .u002-fill {
+    clip-path: circle(160% at calc(100% - 38px) 50%);
+  }
+
+  .u002-txt {
+    position: relative;
+    overflow: hidden;
+    padding: 5px 0;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: translate 0.7s var(--ease-spring), color 0.5s var(--ease-out);
+  }
+
+  .u002-btn:hover .u002-txt {
+    color: #fffdf8;
+  }
+
+  .u002-txt span {
+    display: block;
+    transition: transform 0.6s var(--ease-spring), opacity 0.35s var(--ease-out);
+  }
+
+  .u002-txt span + span {
+    position: absolute;
+    left: 0;
+    top: 5px;
+    transform: translateY(130%);
+    opacity: 0;
+  }
+
+  .u002[data-state="go"] .u002-txt span:first-child {
+    transform: translateY(-130%);
+    opacity: 0;
+  }
+
+  .u002[data-state="go"] .u002-txt span + span {
+    transform: none;
+    opacity: 1;
+  }
+
+  .u002-orb {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fffdf8;
+    overflow: hidden;
+    flex: none;
+    transition: translate 0.7s var(--ease-spring);
+  }
+
+  .u002-orb svg {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .u002-orb svg:last-child {
+    transform: translateX(-46px);
+  }
+
+  .u002[data-state="go"] .u002-orb svg:first-child {
+    animation: u002-out 0.55s var(--ease-out) forwards;
+  }
+
+  .u002[data-state="go"] .u002-orb svg:last-child {
+    animation: u002-in 0.6s var(--ease-spring) 0.28s forwards;
+  }
+
+  @keyframes u002-out {
+    to {
+      transform: translateX(46px);
+    }
+  }
+
+  @keyframes u002-in {
+    to {
+      transform: none;
+    }
+  }
+
+  .u002-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 300px;
+    height: 110px;
+    margin: -40px 0 0 -150px;
+    border-radius: 50%;
+    background: var(--blob);
+    filter: blur(36px);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.7s var(--ease-out);
+    pointer-events: none;
+  }
+
+  .u002:hover .u002-glow {
+    opacity: 0.4;
+  }
+
+  .u002-live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 380px) {
+    .u002-btn {
+      height: 68px;
+      padding-left: 24px;
+    }
+
+    .u002-txt {
+      font-size: 17px;
+    }
+
+    .u002-orb {
+      width: 50px;
+      height: 50px;
+    }
+  }
+</style>
+
+<script>
+  function mountMagnetic() {
+    document.querySelectorAll<HTMLElement>('.u002:not([data-magnetic-ready])').forEach((root) => {
+      root.dataset.magneticReady = '1';
+
+      const btn = root.querySelector<HTMLAnchorElement>('.u002-btn');
+      const mag = root.querySelector<HTMLElement>('.u002-mag');
+      const text = root.querySelector<HTMLElement>('.u002-txt');
+      const orb = root.querySelector<HTMLElement>('.u002-orb');
+      const live = root.querySelector<HTMLElement>('.u002-live');
+      const liveLabel = root.dataset.liveLabel ?? '正在打开页面';
+      if (!btn || !mag || !text || !orb) return;
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      root.addEventListener('pointermove', (event) => {
+        if (reduced.matches || event.pointerType === 'touch') return;
+        const rect = btn.getBoundingClientRect();
+        const dx = event.clientX - (rect.left + rect.width / 2);
+        const dy = event.clientY - (rect.top + rect.height / 2);
+        const power = Math.max(0, 1 - Math.hypot(dx, dy) / 240);
+        mag.style.translate = `${(dx * 0.12 * power).toFixed(1)}px ${(dy * 0.22 * power).toFixed(1)}px`;
+        text.style.translate = `${(dx * 0.05 * power).toFixed(1)}px ${(dy * 0.08 * power).toFixed(1)}px`;
+        orb.style.translate = `${(dx * 0.1 * power).toFixed(1)}px ${(dy * 0.14 * power).toFixed(1)}px`;
+      });
+
+      root.addEventListener('pointerleave', () => {
+        mag.style.translate = text.style.translate = orb.style.translate = '0px 0px';
+      });
+
+      btn.addEventListener('click', (event) => {
+        if (root.dataset.state === 'navigating') return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        event.preventDefault();
+        root.dataset.state = 'go';
+        if (live) live.textContent = liveLabel;
+
+        window.setTimeout(() => {
+          if (!root.isConnected) return;
+          root.dataset.state = 'navigating';
+          btn.click();
+        }, reduced.matches ? 0 : 420);
+      });
+    });
+  }
+
+  mountMagnetic();
+  document.addEventListener('astro:page-load', mountMagnetic);
+</script>

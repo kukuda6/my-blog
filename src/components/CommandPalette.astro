@@ -1,0 +1,726 @@
+---
+// Lucian UX/UI Prompt #046 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#046
+import { getPosts, getProjects } from '../utils/content';
+
+const posts = await getPosts();
+const projects = await getProjects();
+
+const commands = [
+  { group: '页面', name: '首页', meta: 'HOME', href: '/', icon: 'home', keywords: 'home 首页' },
+  { group: '页面', name: '项目', meta: 'WORKS', href: '/projects', icon: 'folder', keywords: 'projects 作品' },
+  { group: '页面', name: '文章', meta: 'WRITING', href: '/blog', icon: 'doc', keywords: 'posts blog 写作' },
+  { group: '页面', name: '归档', meta: 'ARCHIVE', href: '/archive', icon: 'archive', keywords: 'archive 时间线' },
+  { group: '页面', name: '日志', meta: 'NOTES', href: '/notes', icon: 'pencil', keywords: 'notes 日记 时间线' },
+  { group: '页面', name: '关于', meta: 'ABOUT', href: '/about', icon: 'user', keywords: 'about 联系 技能' },
+  { group: '页面', name: '搜索', meta: 'SEARCH', href: '/search', icon: 'search', keywords: 'search 全文' },
+  ...posts.map((post) => ({
+    group: '文章',
+    name: post.data.title,
+    meta: '文章',
+    href: `/blog/${post.id}`,
+    icon: 'doc',
+    keywords: post.data.tags.join(' ') + ' ' + post.data.summary,
+  })),
+  ...projects.map((project) => ({
+    group: '项目',
+    name: project.data.title,
+    meta: project.data.tech.join(' · '),
+    href: `/projects/${project.id}`,
+    icon: 'folder',
+    keywords: project.data.tech.join(' ') + ' ' + project.data.summary,
+  })),
+];
+---
+
+<div class="palette-root" data-palette hidden>
+  <div class="palette-scrim" data-palette-scrim></div>
+
+  <div
+    class="ux u046"
+    role="dialog"
+    aria-modal="true"
+    aria-label="站内搜索与导航"
+  >
+    <div class="u046-pal is-closed">
+      <label class="u046-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="M16 16l4.5 4.5"></path>
+        </svg>
+        <input
+          class="u046-in"
+          type="text"
+          role="combobox"
+          aria-expanded="false"
+          aria-autocomplete="list"
+          aria-controls="palette-list"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="搜索文章、项目或页面…"
+          aria-label="搜索文章、项目和页面"
+        />
+        <button type="button" class="u046-kbd u046-key" data-palette-close>esc</button>
+      </label>
+
+      <div class="u046-body">
+        <span class="u046-hl" aria-hidden="true"></span>
+        <ul class="u046-list" id="palette-list" role="listbox" aria-label="搜索结果"></ul>
+      </div>
+
+      <div class="u046-foot" aria-hidden="true">
+        <span><kbd class="u046-kbd">↑↓</kbd>移动</span>
+        <span><kbd class="u046-kbd">↵</kbd>打开</span>
+        <span class="u046-done"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="palette-data" is:inline set:html={JSON.stringify(commands)}></script>
+
+<style is:global>
+  .palette-root {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: max(8vh, 3.5rem) 0.75rem 0.75rem;
+  }
+
+  .palette-root[hidden] {
+    display: none;
+  }
+
+  .palette-scrim {
+    position: absolute;
+    inset: 0;
+    background: color-mix(in srgb, var(--bg-deep) 55%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease-out);
+  }
+
+  .palette-root.is-open .palette-scrim {
+    opacity: 1;
+  }
+
+  .u046 {
+    position: relative;
+    width: min(26rem, calc(100vw - 1.5rem));
+    height: min(29rem, calc(100dvh - 7rem));
+  }
+
+  .u046-pal {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    border-radius: 1.25rem;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--border), 0 40px 80px -40px rgb(30 20 10 / 0.55);
+    clip-path: inset(0 0 0 0 round 1.25rem);
+    transition: clip-path 0.6s var(--ease-out), box-shadow 0.5s ease;
+    overflow: hidden;
+  }
+
+  .u046-pal.is-closed {
+    clip-path: inset(0 0 calc(100% - 56px) 0 round 1.5rem);
+    box-shadow: 0 0 0 1px var(--border-strong), 0 14px 26px -18px rgb(30 20 10 / 0.4);
+    transition: clip-path 0.5s var(--ease-out), box-shadow 0.5s ease;
+  }
+
+  .u046-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 56px;
+    flex: none;
+    padding: 0 12px 0 18px;
+    border-bottom: 1px solid var(--border);
+    cursor: text;
+    transition: border-color 0.3s ease;
+  }
+
+  .u046-pal.is-closed .u046-field {
+    border-color: transparent;
+    cursor: pointer;
+  }
+
+  .u046-field svg {
+    width: 19px;
+    height: 19px;
+    flex: none;
+    fill: none;
+    stroke: var(--faint);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .u046-in {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    border: 0;
+    padding: 0;
+    background: none;
+    font: inherit;
+    font-size: 15.5px;
+    color: var(--fg);
+    outline: none;
+  }
+
+  .u046-in::placeholder {
+    color: var(--faint);
+  }
+
+  .u046-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 24px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--surface-2);
+    box-shadow: inset 0 -1px 0 var(--border-strong);
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  button.u046-kbd {
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  button.u046-kbd:hover {
+    background: var(--border);
+    color: var(--fg);
+  }
+
+  .u046-field:has(.u046-in:focus-visible) {
+    box-shadow: inset 0 -2px 0 var(--accent);
+  }
+
+  .u046-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px 8px;
+    transition: opacity 0.3s ease;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent);
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 14px), transparent);
+  }
+
+  .u046-body::-webkit-scrollbar {
+    display: none;
+  }
+
+  .u046-pal.is-closed .u046-body,
+  .u046-pal.is-closed .u046-foot {
+    opacity: 0;
+  }
+
+  .u046-hl {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    top: 0;
+    height: 46px;
+    border-radius: 13px;
+    background: var(--accent-soft);
+    box-shadow: inset 3px 0 0 var(--accent);
+    transform: translateY(var(--y, 0));
+    transition: transform 0.4s var(--ease-spring), opacity 0.2s ease;
+    pointer-events: none;
+  }
+
+  .u046-list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .u046-g {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 10px 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    color: var(--faint);
+  }
+
+  .u046-g::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .u046-op {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 46px;
+    padding: 0 10px;
+    border-radius: 13px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    cursor: pointer;
+    animation: u046-in 0.45s var(--ease-spring) backwards;
+    animation-delay: calc(var(--i) * 28ms);
+  }
+
+  .u046-op[aria-selected="true"] {
+    color: var(--fg);
+  }
+
+  .u046-op mark {
+    background: none;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .u046-op-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .u046-op-meta {
+    margin-left: auto;
+    flex: none;
+    max-width: 38%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--faint);
+  }
+
+  .u046-ic {
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: var(--c, var(--surface-2));
+    color: #fffdf8;
+  }
+
+  .u046-ic svg {
+    width: 15px;
+    height: 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .u046-empty {
+    padding: 44px 16px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--faint);
+  }
+
+  .u046-empty b {
+    display: block;
+    margin-bottom: 6px;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--fg);
+  }
+
+  @keyframes u046-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  .u046-foot {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 44px;
+    flex: none;
+    padding: 0 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--faint);
+    transition: opacity 0.3s ease;
+  }
+
+  .u046-foot .u046-kbd {
+    height: 20px;
+    padding: 0 5px;
+    margin-right: 5px;
+    font-size: 10px;
+  }
+
+  .u046-done {
+    margin-left: auto;
+    color: var(--success);
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.3s ease, transform 0.4s var(--ease-spring);
+  }
+
+  .u046-done.show {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .u046-pal,
+    .u046-pal.is-closed,
+    .u046-hl,
+    .u046-op {
+      transition: none;
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  type Command = {
+    group: string;
+    name: string;
+    meta: string;
+    href: string;
+    icon: string;
+    keywords: string;
+  };
+
+  const ICONS: Record<string, string> = {
+    home: '<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>',
+    doc: '<path d="M7 3.5h7l4 4V20a.5.5 0 0 1-.5.5h-10A.5.5 0 0 1 7 20z"/><path d="M14 3.5v4h4"/>',
+    folder: '<path d="M3.5 6.5h6l2 2h9v10.5h-17z"/>',
+    archive: '<rect x="3.5" y="5" width="17" height="4" rx="1"/><path d="M5 9v10.5h14V9M10 12.5h4"/>',
+    pencil: '<path d="M4 20l4.5-1 10-10a2 2 0 0 0-2.8-2.8l-10 10z"/><path d="M13.5 7.5l3 3"/>',
+    user: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-4 3.8-6 7.5-6s6.6 2 7.5 6"/>',
+    search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  };
+
+  const COLORS: Record<string, string> = {
+    home: 'linear-gradient(140deg, #b45a3c, #8a2f1d)',
+    doc: 'linear-gradient(140deg, #c98a45, #8f5a22)',
+    folder: 'linear-gradient(140deg, #7d8f68, #46583a)',
+    archive: 'linear-gradient(140deg, #8b7b62, #544936)',
+    pencil: 'linear-gradient(140deg, #b07a4a, #7c4a24)',
+    user: 'linear-gradient(140deg, #9b6a58, #623b2d)',
+    search: 'linear-gradient(140deg, #a56b3a, #6f3f1e)',
+  };
+
+  function mountPalette() {
+    const root = document.querySelector<HTMLElement>('[data-palette]')!;
+    if (!root || root.dataset.mounted) return;
+    root.dataset.mounted = '1';
+
+    const panel = root.querySelector<HTMLElement>('.u046-pal')!;
+    const input = root.querySelector<HTMLInputElement>('.u046-in')!;
+    const list = root.querySelector<HTMLUListElement>('.u046-list')!;
+    const highlight = root.querySelector<HTMLElement>('.u046-hl')!;
+    const keyHint = root.querySelector<HTMLElement>('.u046-key')!;
+    const body = root.querySelector<HTMLElement>('.u046-body')!;
+    const scrim = root.querySelector<HTMLElement>('[data-palette-scrim]');
+    const dataEl = document.getElementById('palette-data')!;
+    if (!panel || !input || !list || !highlight || !keyHint || !body || !dataEl) return;
+
+    const DATA = JSON.parse(dataEl.textContent || '[]') as Command[];
+    const mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    let options: HTMLAnchorElement[] = [];
+    let active = 0;
+    let open = false;
+    let closeTimer = 0;
+    let previousFocus: HTMLElement | null = null;
+    let locked = false;
+
+    const escapeHtml = (value: string) =>
+      value.replace(/[&<>"]/g, (char) => {
+        const map: Record<string, string> = {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+        };
+        return map[char] ?? char;
+      });
+
+    const hit = (name: string, query: string) => {
+      if (!query) return escapeHtml(name);
+      const index = name.toLowerCase().indexOf(query);
+      if (index < 0) return escapeHtml(name);
+      return (
+        escapeHtml(name.slice(0, index)) +
+        '<mark>' +
+        escapeHtml(name.slice(index, index + query.length)) +
+        '</mark>' +
+        escapeHtml(name.slice(index + query.length))
+      );
+    };
+
+    function labelKey() {
+      keyHint.textContent = mac ? '⌘K' : 'Ctrl K';
+      keyHint.setAttribute('aria-label', '打开或关闭搜索');
+    }
+
+    function mark(index: number, instant = false) {
+      if (!options.length) {
+        input.removeAttribute('aria-activedescendant');
+        return;
+      }
+      active = (index + options.length) % options.length;
+      options.forEach((option, i) => {
+        option.setAttribute('aria-selected', String(i === active));
+      });
+      input.setAttribute('aria-activedescendant', options[active].id);
+
+      if (instant) highlight.style.transition = 'none';
+      const option = options[active];
+      const top = option.offsetTop + 6;
+      highlight.style.setProperty('--y', `${top}px`);
+      if (instant) {
+        void highlight.offsetWidth;
+        highlight.style.transition = '';
+      }
+
+      if (top + option.offsetHeight > body.scrollTop + body.clientHeight) {
+        body.scrollTo({
+          top: top + option.offsetHeight - body.clientHeight + 6,
+          behavior: instant ? 'auto' : 'smooth',
+        });
+      } else if (top < body.scrollTop + 30) {
+        body.scrollTo({ top: active === 0 ? 0 : top - 30, behavior: instant ? 'auto' : 'smooth' });
+      }
+    }
+
+    function render() {
+      const query = input.value.trim().toLowerCase();
+      const found = DATA.filter((item) => {
+        if (!query) return true;
+        return `${item.name} ${item.keywords} ${item.meta}`.toLowerCase().includes(query);
+      });
+
+      if (found.length === 0) {
+        list.innerHTML =
+          '<li class="u046-empty" role="presentation"><b>没有找到「' +
+          escapeHtml(input.value.trim()) +
+          '」</b>换个词试试，比如「Astro」「日志」</li>';
+        options = [];
+        highlight.style.opacity = '0';
+        input.removeAttribute('aria-activedescendant');
+        return;
+      }
+
+      let html = '';
+      let group = '';
+      let index = 0;
+      for (const item of found) {
+        if (item.group !== group) {
+          group = item.group;
+          html += `<li class="u046-g" role="presentation">${escapeHtml(group)}</li>`;
+        }
+        html +=
+          `<li role="presentation"><a class="u046-op" role="option" id="palette-op-${index}" ` +
+          `aria-selected="false" href="${escapeHtml(item.href)}" data-href="${escapeHtml(item.href)}" style="--i:${index}">` +
+          `<span class="u046-ic" style="--c:${COLORS[item.icon] ?? COLORS.doc}" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[item.icon] ?? ICONS.doc}</svg></span>` +
+          `<span class="u046-op-name">${hit(item.name, query)}</span>` +
+          `<span class="u046-op-meta">${escapeHtml(item.meta)}</span>` +
+          `</a></li>`;
+        index++;
+      }
+      list.innerHTML = html;
+      options = [...list.querySelectorAll<HTMLAnchorElement>('.u046-op')];
+      options.forEach((option, i) => {
+        option.addEventListener('pointermove', () => {
+          if (active !== i) mark(i);
+        });
+        option.addEventListener('click', () => {
+          closePalette(true);
+        });
+      });
+      highlight.style.opacity = '1';
+      mark(0, true);
+    }
+
+    function lockScroll() {
+      if (locked) return;
+      locked = true;
+      const gap = window.innerWidth - document.documentElement.clientWidth;
+      document.body.style.overflow = 'hidden';
+      if (gap > 0) document.body.style.paddingRight = `${gap}px`;
+    }
+
+    function unlockScroll() {
+      if (!locked) return;
+      locked = false;
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    }
+
+    function openPalette() {
+      if (open) return;
+      open = true;
+      window.clearTimeout(closeTimer);
+      previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      labelKey();
+      keyHint.textContent = 'esc';
+      keyHint.setAttribute('aria-label', '关闭搜索');
+      root.hidden = false;
+      input.value = '';
+      render();
+      requestAnimationFrame(() => {
+        root.classList.add('is-open');
+        panel.classList.remove('is-closed');
+        input.setAttribute('aria-expanded', 'true');
+        input.focus({ preventScroll: true });
+        lockScroll();
+      });
+    }
+
+    function closePalette(immediate = false) {
+      if (!open) return;
+      open = false;
+      root.classList.remove('is-open');
+      panel.classList.add('is-closed');
+      input.setAttribute('aria-expanded', 'false');
+      labelKey();
+      unlockScroll();
+
+      if (immediate || reduced.matches) {
+        root.hidden = true;
+        input.value = '';
+        previousFocus?.focus({ preventScroll: true });
+        return;
+      }
+
+      closeTimer = window.setTimeout(() => {
+        if (open) return;
+        root.hidden = true;
+        input.value = '';
+        previousFocus?.focus({ preventScroll: true });
+      }, 500);
+    }
+
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        mark(active + (event.key === 'ArrowDown' ? 1 : -1));
+        return;
+      }
+      if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229) {
+        event.preventDefault();
+        options[active]?.click();
+        return;
+      }
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        closePalette();
+      }
+    });
+
+    root.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closePalette();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+      const closers = [...root.querySelectorAll<HTMLElement>('[data-palette-close]')];
+      if (closers.length === 0) return;
+      event.preventDefault();
+      const focusables = [input, ...closers];
+      const current = focusables.indexOf(document.activeElement as HTMLElement);
+      const next = event.shiftKey
+        ? (current - 1 + focusables.length) % focusables.length
+        : (current + 1) % focusables.length;
+      focusables[next].focus();
+    });
+
+    root.querySelectorAll<HTMLElement>('[data-palette-close]').forEach((button) => {
+      button.addEventListener('click', () => closePalette());
+    });
+    scrim?.addEventListener('click', () => closePalette());
+
+    (root as HTMLElement & {
+      __palette?: { open: () => void; close: (immediate?: boolean) => void; toggle: () => void };
+    }).__palette = {
+      open: openPalette,
+      close: closePalette,
+      toggle: () => (open ? closePalette() : openPalette()),
+    };
+
+    labelKey();
+    render();
+  }
+
+  mountPalette();
+  document.addEventListener('astro:page-load', mountPalette);
+
+  const paletteWindow = window as Window & { __paletteKeys?: boolean };
+
+  if (!paletteWindow.__paletteKeys) {
+    paletteWindow.__paletteKeys = true;
+
+    type PaletteRoot = HTMLElement & {
+      __palette?: { open: () => void; close: (immediate?: boolean) => void; toggle: () => void };
+    };
+
+    document.addEventListener('click', (event) => {
+      if (!(event.target as Element | null)?.closest('[data-open-palette]')) return;
+      event.preventDefault();
+      const root = document.querySelector<PaletteRoot>('[data-palette]');
+      root?.__palette?.open();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
+      const root = document.querySelector<PaletteRoot>('[data-palette]');
+      if (!root) return;
+
+      const activeEl = document.activeElement;
+      const typing =
+        activeEl instanceof HTMLInputElement ||
+        activeEl instanceof HTMLTextAreaElement ||
+        (activeEl instanceof HTMLElement && activeEl.isContentEditable);
+      if (typing && !root.contains(activeEl)) return;
+
+      event.preventDefault();
+      root.__palette?.toggle();
+    });
+
+    document.addEventListener('astro:before-swap', () => {
+      const root = document.querySelector<PaletteRoot>('[data-palette]');
+      root?.__palette?.close(true);
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+    });
+  }
+</script>
