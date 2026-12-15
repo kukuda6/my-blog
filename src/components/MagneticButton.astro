@@ -261,18 +261,10 @@ const { href, label, doneLabel = '正在前往', liveLabel = '正在打开页面
       });
 
       btn.addEventListener('click', (event) => {
-        if (root.dataset.state === 'navigating') return;
+        // 不拦截导航：点击后立刻跳转，只保留按钮上的视觉反馈
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-
-        event.preventDefault();
         root.dataset.state = 'go';
         if (live) live.textContent = liveLabel;
-
-        window.setTimeout(() => {
-          if (!root.isConnected) return;
-          root.dataset.state = 'navigating';
-          btn.click();
-        }, reduced.matches ? 0 : 420);
       });
     });
   }

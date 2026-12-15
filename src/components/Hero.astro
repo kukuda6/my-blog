@@ -32,7 +32,7 @@ const signalHeights = [30, 55, 40, 80, 60, 35, 90, 70, 45, 85, 50, 65, 38, 75, 5
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-top" data-hero-step style="--d:0">
+  <div class="hero-top">
     <span class="hero-status">
       <span class="hero-led" aria-hidden="true"></span>
       Available · 欢迎交流
@@ -51,25 +51,25 @@ const signalHeights = [30, 55, 40, 80, 60, 35, 90, 70, 45, 85, 50, 65, 38, 75, 5
 
   <div class="hero-grid">
     <div class="hero-main">
-      <p class="hero-eyebrow" data-hero-step style="--d:80">
+      <p class="hero-eyebrow">
         <span class="hero-slash" aria-hidden="true">//</span>
         Front-end Learner · Personal Blog
       </p>
 
       <h1 id="hero-title" class="hero-title">
-        <span class="hero-name-line" data-hero-step style="--d:140">
+        <span class="hero-name-line">
           <span class="hero-name">{SITE.nickname}</span>
           <span class="hero-cursor" aria-hidden="true"></span>
         </span>
-        <span class="hero-tagline" data-hero-step style="--d:260">{tagline}</span>
+        <span class="hero-tagline">{tagline}</span>
       </h1>
 
-      <p class="hero-bio" data-hero-step style="--d:360">
+      <p class="hero-bio">
         {SITE.bio}
         建这个博客，是为了把学过的东西讲清楚，也留给未来的自己。
       </p>
 
-      <div class="hero-actions" data-hero-step style="--d:460">
+      <div class="hero-actions">
         <MagneticButton href="/blog" label="开始阅读" doneLabel="翻开文章" liveLabel="正在打开文章" />
         <a href="/projects" class="hero-secondary">
           看看项目
@@ -78,7 +78,7 @@ const signalHeights = [30, 55, 40, 80, 60, 35, 90, 70, 45, 85, 50, 65, 38, 75, 5
       </div>
     </div>
 
-    <aside class="hero-console" data-hero-step style="--d:520" aria-label="站点状态">
+    <aside class="hero-console" aria-label="站点状态">
       <div class="console-head">
         <span class="kicker">Profile / 001</span>
         <span class="console-online">
@@ -141,7 +141,7 @@ const signalHeights = [30, 55, 40, 80, 60, 35, 90, 70, 45, 85, 50, 65, 38, 75, 5
     </aside>
   </div>
 
-  <div class="hero-foot" data-hero-step style="--d:620">
+  <div class="hero-foot">
     <div class="hero-stats">
       {
         stats.map((stat) => (
@@ -681,28 +681,7 @@ const signalHeights = [30, 55, 40, 80, 60, 35, 90, 70, 45, 85, 50, 65, 38, 75, 5
     }
   }
 
-  /* 入场：错峰上浮 */
-  .js .hero [data-hero-step] {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.55s var(--ease-out),
-      transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-    transition-delay: calc(var(--d) * 1ms);
-  }
-
-  .js .hero.is-in [data-hero-step] {
-    opacity: 1;
-    transform: none;
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    .js .hero [data-hero-step] {
-      opacity: 1;
-      transform: none;
-      transition: none;
-    }
-
     .hero-led,
     .hero-cursor,
     .hero-scroll-line::after {
@@ -714,17 +693,3 @@ const signalHeights = [30, 55, 40, 80, 60, 35, 90, 70, 45, 85, 50, 65, 38, 75, 5
     }
   }
 </style>
-
-<script>
-  function playHero() {
-    document.querySelectorAll<HTMLElement>('.hero:not(.is-in)').forEach((hero) => {
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => hero.classList.add('is-in'));
-      });
-      window.setTimeout(() => hero.classList.add('is-in'), 1200);
-    });
-  }
-
-  playHero();
-  document.addEventListener('astro:page-load', playHero);
-</script>

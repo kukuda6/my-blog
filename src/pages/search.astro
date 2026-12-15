@@ -250,7 +250,7 @@ const suggestions = ['Astro', '深色模式', 'Tailwind', '内容集合', 'Git']
     input.addEventListener('input', () => {
       clearTimeout(timer);
       const query = input.value.trim();
-      timer = setTimeout(() => void runSearch(query), 250);
+      timer = setTimeout(() => void runSearch(query), 150);
     });
 
     app.querySelectorAll<HTMLButtonElement>('[data-search-suggestion]').forEach((chip) => {

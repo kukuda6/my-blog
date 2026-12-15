@@ -8,10 +8,10 @@ export default defineConfig({
   output: 'static',
   // 保留行内元素之间的空格，避免中英文混排时文字粘连
   compressHTML: true,
-  // 悬停站内链接时提前预取下一页，切换更快
+  // 链接进入视口就提前预取页面，点击时几乎无需等待
   prefetch: {
     prefetchAll: true,
-    defaultStrategy: 'hover',
+    defaultStrategy: 'viewport',
   },
   integrations: [sitemap()],
   image: {

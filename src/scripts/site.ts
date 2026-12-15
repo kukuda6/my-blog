@@ -51,7 +51,7 @@ function applyTheme(dark: boolean, origin?: Origin) {
           { clipPath: `circle(${radius}px at ${origin.x}px ${origin.y}px)` },
         ],
         {
-          duration: 700,
+          duration: 520,
           easing: "cubic-bezier(.65,0,.35,1)",
           pseudoElement: "::view-transition-new(root)",
         } as KeyframeAnimationOptions
@@ -93,7 +93,7 @@ function scrollToTop() {
   }
 
   const start = performance.now();
-  const duration = 900;
+  const duration = 650;
 
   const step = (now: number) => {
     const k = Math.min(1, Math.max(0, (now - start) / duration));

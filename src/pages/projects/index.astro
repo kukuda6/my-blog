@@ -17,8 +17,8 @@ const projects = await getProjects();
 
   <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
     {
-      projects.map((project, index) => (
-        <div class="h-full" data-reveal style={`--reveal-delay:${Math.min(index * 70, 420)}`}>
+      projects.map((project) => (
+        <div class="h-full">
           <ProjectCard project={project} />
         </div>
       ))
