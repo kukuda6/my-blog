@@ -96,7 +96,7 @@ const commands = [
   .palette-scrim {
     position: absolute;
     inset: 0;
-    background: color-mix(in srgb, var(--bg-deep) 55%, transparent);
+    background: color-mix(in srgb, var(--bg-deep) 62%, transparent);
     backdrop-filter: blur(6px);
     -webkit-backdrop-filter: blur(6px);
     opacity: 0;
@@ -118,17 +118,17 @@ const commands = [
     inset: 0;
     display: flex;
     flex-direction: column;
-    border-radius: 1.25rem;
+    border-radius: 1rem;
     background: var(--surface);
-    box-shadow: 0 0 0 1px var(--border), 0 40px 80px -40px rgb(30 20 10 / 0.55);
-    clip-path: inset(0 0 0 0 round 1.25rem);
+    box-shadow: 0 0 0 1px var(--border), 0 40px 80px -40px rgb(11 18 32 / 0.55);
+    clip-path: inset(0 0 0 0 round 1rem);
     transition: clip-path 0.6s var(--ease-out), box-shadow 0.5s ease;
     overflow: hidden;
   }
 
   .u046-pal.is-closed {
-    clip-path: inset(0 0 calc(100% - 56px) 0 round 1.5rem);
-    box-shadow: 0 0 0 1px var(--border-strong), 0 14px 26px -18px rgb(30 20 10 / 0.4);
+    clip-path: inset(0 0 calc(100% - 56px) 0 round 1rem);
+    box-shadow: 0 0 0 1px var(--border-strong), 0 14px 26px -18px rgb(11 18 32 / 0.4);
     transition: clip-path 0.5s var(--ease-out), box-shadow 0.5s ease;
   }
 
@@ -175,6 +175,10 @@ const commands = [
 
   .u046-in::placeholder {
     color: var(--faint);
+  }
+
+  .palette-root .u046-in:focus-visible {
+    outline: none;
   }
 
   .u046-kbd {
@@ -319,11 +323,11 @@ const commands = [
     width: 28px;
     height: 28px;
     flex: none;
-    border-radius: 9px;
+    border-radius: 8px;
     display: grid;
     place-items: center;
     background: var(--c, var(--surface-2));
-    color: #fffdf8;
+    color: #ffffff;
   }
 
   .u046-ic svg {
@@ -425,13 +429,13 @@ const commands = [
   };
 
   const COLORS: Record<string, string> = {
-    home: 'linear-gradient(140deg, #b45a3c, #8a2f1d)',
-    doc: 'linear-gradient(140deg, #c98a45, #8f5a22)',
-    folder: 'linear-gradient(140deg, #7d8f68, #46583a)',
-    archive: 'linear-gradient(140deg, #8b7b62, #544936)',
-    pencil: 'linear-gradient(140deg, #b07a4a, #7c4a24)',
-    user: 'linear-gradient(140deg, #9b6a58, #623b2d)',
-    search: 'linear-gradient(140deg, #a56b3a, #6f3f1e)',
+    home: 'linear-gradient(140deg, #5576ff, #2346f0)',
+    doc: 'linear-gradient(140deg, #2fb894, #0f7d63)',
+    folder: 'linear-gradient(140deg, #ff8a5c, #d33f1a)',
+    archive: 'linear-gradient(140deg, #7d8fb3, #3f4f70)',
+    pencil: 'linear-gradient(140deg, #6d83ff, #3346b8)',
+    user: 'linear-gradient(140deg, #38b6c9, #176d85)',
+    search: 'linear-gradient(140deg, #5f6f92, #2c3850)',
   };
 
   function mountPalette() {

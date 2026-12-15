@@ -1,264 +1,309 @@
 ---
-// Lucian UX/UI Prompt #050 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#050
 import { Image } from 'astro:assets';
 import type { Project } from '../utils/content';
+import { formatDateDot } from '../utils/format';
 
 interface Props {
   project: Project;
 }
 
 const { project } = Astro.props;
-const { title, summary, tech, cover, github, demo, featured, status } = project.data;
+const { title, summary, tech, cover, github, demo, featured, status, date } = project.data;
 ---
 
-<article class="tilt group" data-tilt data-pagefind-ignore>
-  <div class="tilt-card">
-    <span class="tilt-glare" aria-hidden="true"></span>
+<article class="project-card group flex h-full flex-col" data-pagefind-ignore>
+  <a href={`/projects/${project.id}`} class="project-cover" aria-label={`查看项目：${title}`}>
+    <Image
+      src={cover}
+      alt={`${title} 的封面图`}
+      format="webp"
+      loading="lazy"
+      decoding="async"
+      class="project-img aspect-[16/10] w-full object-cover"
+    />
 
-    <div class="relative overflow-hidden border-b border-border bg-bg-deep">
-      <a href={`/projects/${project.id}`} class="block overflow-hidden">
-        <Image
-          src={cover}
-          alt={`${title} 的封面图`}
-          format="webp"
-          loading="lazy"
-          decoding="async"
-          class="tilt-cover aspect-[16/9] w-full object-cover"
-        />
-      </a>
+    {
+      (featured || status) && (
+        <div class="project-badges">
+          {featured && <span class="project-badge is-accent">精选</span>}
+          {status && <span class="project-badge">{status}</span>}
+        </div>
+      )
+    }
 
-      {
-        (featured || status) && (
-          <div class="absolute left-3 top-3 flex flex-wrap gap-1.5">
-            {featured && <span class="cover-badge is-accent">精选</span>}
-            {status && <span class="cover-badge">{status}</span>}
-          </div>
-        )
-      }
+    <span class="project-go" aria-hidden="true">↗</span>
+  </a>
+
+  <div class="project-body">
+    <div class="project-meta">
+      <span>{formatDateDot(date)}</span>
+      <span class="project-meta-dot" aria-hidden="true"></span>
+      <span>{tech[0]}</span>
     </div>
 
-    <div class="relative z-[2] flex flex-1 flex-col p-5">
-      <h3 class="text-[1.2rem] leading-snug">
-        <a href={`/projects/${project.id}`} class="transition-colors hover:text-accent">{title}</a>
-      </h3>
+    <h3 class="project-title">
+      <a href={`/projects/${project.id}`}>{title}</a>
+    </h3>
 
-      <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{summary}</p>
+    <p class="project-summary">{summary}</p>
 
-      <ul class="mt-4 flex flex-wrap gap-1.5">
-        {
-          tech.map((item) => (
-            <li class="rounded-[0.25rem] border border-border bg-surface-2/70 px-1.5 py-0.5 font-mono text-[0.65rem] text-muted">
-              {item}
-            </li>
-          ))
-        }
-      </ul>
+    <ul class="project-tech">
+      {
+        tech.map((item) => (
+          <li>{item}</li>
+        ))
+      }
+    </ul>
 
-      <div class="mt-5 flex items-center gap-4 border-t border-border pt-4 text-[0.8125rem]">
-        {
-          github && (
-            <a
-              href={github}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
+    <div class="project-links">
+      {
+        github && (
+          <a href={github} target="_blank" rel="noopener noreferrer">
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.1-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.08 1.85 2.83 1.31 3.52 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z" />
+            </svg>
+            源码
+          </a>
+        )
+      }
+      {
+        demo && (
+          <a href={demo} target="_blank" rel="noopener noreferrer">
+            <svg
+              class="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
             >
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M12 .5a12 12 0 0 0-3.79 23.4c.6.11.82-.26.82-.58v-2.2c-3.34.73-4.04-1.6-4.04-1.6-.55-1.4-1.34-1.77-1.34-1.77-1.1-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.08 1.85 2.83 1.31 3.52 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5z" />
-              </svg>
-              源码
-            </a>
-          )
-        }
-        {
-          demo && (
-            <a
-              href={demo}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 text-muted transition-colors hover:text-accent"
-            >
-              <svg
-                class="h-4 w-4"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M7 17L17 7M9 7h8v8"></path>
-              </svg>
-              演示
-            </a>
-          )
-        }
-        <a
-          href={`/projects/${project.id}`}
-          class="ml-auto inline-flex items-center gap-1 font-mono text-[0.6875rem] tracking-[0.06em] text-accent"
-        >
-          详情
-          <span class="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
-            →
-          </span>
-        </a>
-      </div>
+              <path d="M7 17L17 7M9 7h8v8" />
+            </svg>
+            演示
+          </a>
+        )
+      }
+      <a href={`/projects/${project.id}`} class="project-more">
+        详情
+        <span class="project-more-arrow" aria-hidden="true">→</span>
+      </a>
     </div>
   </div>
 </article>
 
 <style>
-  .tilt {
-    perspective: 1000px;
-  }
-
-  .tilt-card {
+  .project-card {
     position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
     overflow: hidden;
     border: 1px solid var(--border);
-    border-radius: 0.9rem;
+    border-radius: 1rem;
     background: var(--surface);
-    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
     transition:
-      transform 0.6s var(--ease-out),
-      box-shadow 0.5s ease,
+      transform 0.4s var(--ease-out),
+      box-shadow 0.4s ease,
       border-color 0.3s ease;
-    isolation: isolate;
   }
 
-  .tilt.is-live .tilt-card {
-    transition:
-      transform 0.12s linear,
-      box-shadow 0.5s ease,
-      border-color 0.3s ease;
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
     box-shadow: var(--shadow-lift);
-    border-color: var(--border-strong);
   }
 
-  /* 光标处发亮的边框 */
-  .tilt-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    padding: 1.5px;
-    background: radial-gradient(
-      200px circle at var(--mx, 50%) var(--my, 30%),
-      var(--accent),
-      transparent 70%
-    );
-    -webkit-mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask:
-      linear-gradient(#000 0 0) content-box exclude,
-      linear-gradient(#000 0 0);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    pointer-events: none;
-    z-index: 3;
+  .project-cover {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-deep);
   }
 
-  .tilt-glare {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: radial-gradient(
-      260px circle at var(--mx, 50%) var(--my, 30%),
-      rgb(255 255 255 / 0.28),
-      transparent 60%
-    );
-    mix-blend-mode: soft-light;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
-
-  .tilt.is-live .tilt-card::after,
-  .tilt.is-live .tilt-glare {
-    opacity: 1;
-  }
-
-  .tilt-cover {
-    transform: translate(calc(var(--tx, 0) * -8px), calc(var(--ty, 0) * -6px)) scale(1.06);
+  .project-img {
+    display: block;
     transition: transform 0.6s var(--ease-out);
   }
 
-  .tilt.is-live .tilt-cover {
-    transform: translate(calc(var(--tx, 0) * -8px), calc(var(--ty, 0) * -6px)) scale(1.08);
-    transition: transform 0.3s var(--ease-out);
+  .project-card:hover .project-img {
+    transform: scale(1.045);
   }
 
-  .cover-badge {
+  .project-badges {
+    position: absolute;
+    left: 0.75rem;
+    top: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+
+  .project-badge {
     display: inline-flex;
     align-items: center;
     height: 1.45rem;
     padding: 0 0.55rem;
-    border-radius: 999px;
-    background: rgb(25 22 17 / 0.58);
+    border-radius: 0.35rem;
+    background: rgb(11 18 32 / 0.72);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    color: #fffdf8;
+    color: #ffffff;
     font-family: var(--font-mono);
     font-size: 0.5625rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
   }
 
-  .cover-badge.is-accent {
-    background: color-mix(in srgb, var(--accent) 82%, transparent);
+  .project-badge.is-accent {
+    background: #2346f0;
+  }
+
+  .project-go {
+    position: absolute;
+    right: 0.75rem;
+    top: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--fg);
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+      opacity 0.25s ease,
+      transform 0.35s var(--ease-out);
+  }
+
+  .project-card:hover .project-go {
+    opacity: 1;
+    transform: none;
+  }
+
+  .project-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.15rem;
+  }
+
+  .project-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .project-meta-dot {
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .project-title {
+    margin-top: 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .project-title a {
+    color: var(--fg);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .project-title a:hover {
+    color: var(--accent);
+  }
+
+  .project-summary {
+    flex: 1;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.75;
+    color: var(--muted);
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.9rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-tech li {
+    padding: 0.12rem 0.42rem;
+    border: 1px solid var(--border);
+    border-radius: 0.3rem;
+    background: var(--surface-2);
+    font-family: var(--font-mono);
+    font-size: 0.5625rem;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+
+  .project-links {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+  }
+
+  .project-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  .project-links a:hover {
+    color: var(--accent);
+  }
+
+  .project-more {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.05em;
+  }
+
+  .project-more-arrow {
+    display: inline-block;
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .project-card:hover .project-more-arrow {
+    transform: translateX(3px);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .tilt-card,
-    .tilt-cover,
-    .tilt-card::after,
-    .tilt-glare {
+    .project-card,
+    .project-img,
+    .project-go,
+    .project-more-arrow {
       transition: none;
     }
   }
 </style>
-
-<script>
-  function mountTiltCards() {
-    document.querySelectorAll<HTMLElement>('[data-tilt]:not([data-tilt-ready])').forEach((root) => {
-      root.dataset.tiltReady = '1';
-      const card = root.querySelector<HTMLElement>('.tilt-card');
-      if (!card) return;
-
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-      root.addEventListener('pointermove', (event) => {
-        if (event.pointerType === 'touch') return;
-        const rect = root.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / rect.width;
-        const y = (event.clientY - rect.top) / rect.height;
-
-        root.classList.add('is-live');
-        root.style.setProperty('--mx', `${(x * 100).toFixed(1)}%`);
-        root.style.setProperty('--my', `${(y * 100).toFixed(1)}%`);
-
-        if (reduced.matches) return;
-        root.style.setProperty('--tx', (x - 0.5).toFixed(3));
-        root.style.setProperty('--ty', (y - 0.5).toFixed(3));
-        root.style.setProperty('--ry', `${((x - 0.5) * 14).toFixed(2)}deg`);
-        root.style.setProperty('--rx', `${((0.5 - y) * 10).toFixed(2)}deg`);
-      });
-
-      root.addEventListener('pointerleave', () => {
-        root.classList.remove('is-live');
-        root.style.setProperty('--rx', '0deg');
-        root.style.setProperty('--ry', '0deg');
-        root.style.setProperty('--tx', '0');
-        root.style.setProperty('--ty', '0');
-      });
-    });
-  }
-
-  mountTiltCards();
-  document.addEventListener('astro:page-load', mountTiltCards);
-</script>

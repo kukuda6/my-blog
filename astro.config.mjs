@@ -8,6 +8,11 @@ export default defineConfig({
   output: 'static',
   // 保留行内元素之间的空格，避免中英文混排时文字粘连
   compressHTML: true,
+  // 悬停站内链接时提前预取下一页，切换更快
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
   integrations: [sitemap()],
   image: {
     // 站内封面和头像都是自己写的 SVG（纯图形、不含脚本），允许 Astro 把它们转成 webp。

@@ -1,5 +1,4 @@
 ---
-// Lucian UX/UI Prompt #219 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#219
 // 深色模式切换：圆形揭幕动效由 src/scripts/site.ts 统一处理
 ---
 
@@ -9,13 +8,9 @@
   aria-label="切换深色或浅色主题"
   aria-pressed="false"
   title="切换深色或浅色主题"
-  class="theme-toggle group relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-border-strong hover:text-fg"
+  class="theme-toggle group relative inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface/70 text-muted transition-colors hover:border-border-strong hover:text-fg"
 >
-  <svg
-    class="theme-icon sun h-4 w-4"
-    viewBox="0 0 16 16"
-    aria-hidden="true"
-  >
+  <svg class="theme-icon sun h-4 w-4" viewBox="0 0 16 16" aria-hidden="true">
     <circle cx="8" cy="8" r="3" fill="currentColor"></circle>
     <g stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
       <path d="M8 1.5v1.4M8 13.1v1.4M1.5 8h1.4M13.1 8h1.4M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"></path>

@@ -15,10 +15,16 @@ const posts = await getPosts();
 const notes = await getNotes();
 const latestPosts = posts.slice(0, 5);
 const latestNotes = notes.slice(0, 5);
+const latest = latestPosts[0];
 ---
 
 <BaseLayout title={SITE.title} description={SITE.description} searchable={false}>
-  <Hero postCount={posts.length} projectCount={projects.length} noteCount={notes.length} />
+  <Hero
+    postCount={posts.length}
+    projectCount={projects.length}
+    noteCount={notes.length}
+    latest={latest ? { href: `/blog/${latest.id}`, title: latest.data.title } : null}
+  />
   <TechStrip />
 
   <div class="mt-20 space-y-20 sm:mt-24 sm:space-y-24">

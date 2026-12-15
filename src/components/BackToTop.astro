@@ -1,14 +1,7 @@
-<!-- Lucian UX/UI Prompt #343 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#343 -->
 <button type="button" class="back-top" data-back-to-top aria-label="回到顶部">
   <svg viewBox="0 0 52 52" aria-hidden="true">
     <circle class="back-top-ring" data-back-top-ring cx="26" cy="26" r="24"></circle>
-    <path class="back-top-arrow" d="M26 34V18M19 25l7-7 7 7"></path>
-    <g class="back-top-rocket" data-rocket>
-      <path class="flame" d="M23 33h6l-3 7z"></path>
-      <path class="body" d="M26 13c4 3 5 9 4 16h-8c-1-7 0-13 4-16z"></path>
-      <circle class="window" cx="26" cy="22" r="2.2"></circle>
-      <path class="body" d="M22 26l-3 6h4zM30 26l3 6h-4z"></path>
-    </g>
+    <path class="back-top-arrow" d="M26 33V19M19.5 25.5 26 19l6.5 6.5"></path>
   </svg>
 </button>
 
@@ -18,24 +11,33 @@
     right: 1.25rem;
     bottom: 1.25rem;
     z-index: 45;
-    width: 52px;
-    height: 52px;
+    width: 48px;
+    height: 48px;
     padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: var(--fg);
-    color: var(--bg);
-    box-shadow: 0 14px 28px -12px rgb(30 20 10 / 0.55);
+    border: 1px solid var(--border);
+    border-radius: 0.85rem;
+    background: var(--surface);
+    color: var(--fg);
+    box-shadow: var(--shadow-card);
     opacity: 0;
-    transform: translateY(20px) scale(0.6);
+    transform: translateY(16px) scale(0.85);
     pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.34, 1.45, 0.64, 1);
+    transition:
+      opacity 0.3s ease,
+      transform 0.5s var(--ease-spring),
+      border-color 0.25s ease,
+      color 0.25s ease;
   }
 
   .back-top.is-shown {
     opacity: 1;
     transform: none;
     pointer-events: auto;
+  }
+
+  .back-top:hover {
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
   .back-top:focus-visible {
@@ -63,55 +65,14 @@
   .back-top-arrow {
     fill: none;
     stroke: currentColor;
-    stroke-width: 2.4;
+    stroke-width: 2.2;
     stroke-linecap: round;
     stroke-linejoin: round;
-    transition: opacity 0.2s ease;
-  }
-
-  .back-top-rocket {
-    opacity: 0;
-  }
-
-  .back-top-rocket .body {
-    fill: currentColor;
-  }
-
-  .back-top-rocket .window {
-    fill: var(--accent);
-  }
-
-  .back-top-rocket .flame {
-    fill: var(--accent-2);
-    transform-box: fill-box;
-    transform-origin: 50% 0;
-  }
-
-  .back-top.is-flying .back-top-arrow {
-    opacity: 0;
-  }
-
-  .back-top.is-flying .back-top-rocket {
-    opacity: 1;
-  }
-
-  .back-top.is-flying .back-top-rocket .flame {
-    animation: back-top-flame 0.12s linear infinite alternate;
-  }
-
-  @keyframes back-top-flame {
-    to {
-      transform: scaleY(1.6);
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .back-top {
       transition: none;
-    }
-
-    .back-top.is-flying .back-top-rocket .flame {
-      animation: none;
     }
   }
 </style>

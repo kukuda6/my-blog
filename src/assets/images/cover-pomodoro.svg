@@ -1,8 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <rect width="800" height="450" fill="#F3EDE2" />
-  <circle cx="400" cy="215" r="130" fill="#FFFDF9" stroke="#E3D5C6" stroke-width="4" />
-  <path d="M400 215V120" stroke="#A8432C" stroke-width="10" stroke-linecap="round" />
-  <path d="M400 215L462 252" stroke="#C07156" stroke-width="8" stroke-linecap="round" />
-  <circle cx="400" cy="215" r="10" fill="#A8432C" />
-  <rect x="300" y="370" width="200" height="14" rx="7" fill="#E0D2C2" />
+  <rect width="800" height="450" fill="#E9EEF7" />
+  <g stroke="#D5DDEB" stroke-width="1">
+    <path d="M0 45h800M0 90h800M0 135h800M0 180h800M0 225h800M0 270h800M0 315h800M0 360h800M0 405h800" />
+    <path d="M50 0v450M100 0v450M150 0v450M200 0v450M250 0v450M300 0v450M350 0v450M400 0v450M450 0v450M500 0v450M550 0v450M600 0v450M650 0v450M700 0v450M750 0v450" />
+  </g>
+  <circle cx="400" cy="215" r="130" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="4" />
+  <circle cx="400" cy="215" r="104" fill="none" stroke="#2346F0" stroke-width="8" stroke-linecap="round" stroke-dasharray="420 234" transform="rotate(-90 400 215)" />
+  <path d="M400 215V120" stroke="#0B1220" stroke-width="10" stroke-linecap="round" />
+  <path d="M400 215L462 252" stroke="#F05A28" stroke-width="8" stroke-linecap="round" />
+  <circle cx="400" cy="215" r="10" fill="#0F9D75" />
+  <rect x="300" y="374" width="200" height="14" rx="4" fill="#C7D1E2" />
+  <rect x="300" y="374" width="120" height="14" rx="4" fill="#2346F0" />
 </svg>

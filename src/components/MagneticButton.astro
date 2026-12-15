@@ -1,5 +1,4 @@
 ---
-// Lucian UX/UI Prompt #002 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#002
 interface Props {
   href: string;
   label: string;
@@ -32,12 +31,12 @@ const { href, label, doneLabel = '正在前往', liveLabel = '正在打开页面
   .u002 {
     --btn-bg: var(--fg);
     --btn-fg: var(--bg);
-    --blob: linear-gradient(135deg, #e0a06e, #bf6a3e 55%, #8c3a22);
+    --blob: linear-gradient(135deg, #5576ff 0%, #2346f0 48%, #0b8f7a 100%);
     position: relative;
     display: inline-flex;
     align-items: center;
-    padding-block: 0.6rem;
-    padding-right: 0.6rem;
+    padding-block: 0.5rem;
+    padding-right: 0.5rem;
   }
 
   .u002-mag {
@@ -49,21 +48,21 @@ const { href, label, doneLabel = '正在前往', liveLabel = '正在打开页面
     display: flex;
     align-items: center;
     gap: 18px;
-    height: 76px;
-    padding: 0 10px 0 32px;
+    height: 72px;
+    padding: 0 9px 0 30px;
     border: 0;
-    border-radius: 999px;
+    border-radius: 1.15rem;
     background: var(--btn-bg);
     color: var(--btn-fg);
     overflow: hidden;
     isolation: isolate;
     text-decoration: none;
-    box-shadow: 0 24px 40px -24px rgb(40 24 12 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.06);
+    box-shadow: 0 24px 40px -24px rgb(11 18 32 / 0.55), 0 0 0 1px rgb(255 255 255 / 0.06);
     transition: transform 0.6s var(--ease-spring), box-shadow 0.6s var(--ease-out);
   }
 
   .u002-btn:hover {
-    box-shadow: 0 30px 52px -22px rgb(140 58 34 / 0.55), 0 0 0 1px transparent;
+    box-shadow: 0 30px 52px -22px rgb(35 70 240 / 0.5), 0 0 0 1px transparent;
   }
 
   .u002-btn:active {
@@ -80,20 +79,20 @@ const { href, label, doneLabel = '正在前往', liveLabel = '正在打开页面
     inset: 0;
     z-index: -1;
     background: var(--blob);
-    clip-path: circle(28px at calc(100% - 38px) 50%);
+    clip-path: circle(28px at calc(100% - 37px) 50%);
     transition: clip-path 0.8s var(--ease-out);
   }
 
   .u002-btn:hover .u002-fill,
   .u002-btn:focus-visible .u002-fill {
-    clip-path: circle(160% at calc(100% - 38px) 50%);
+    clip-path: circle(160% at calc(100% - 37px) 50%);
   }
 
   .u002-txt {
     position: relative;
     overflow: hidden;
     padding: 5px 0;
-    font-size: 19px;
+    font-size: 18px;
     font-weight: 600;
     letter-spacing: -0.02em;
     white-space: nowrap;
@@ -101,7 +100,7 @@ const { href, label, doneLabel = '正在前往', liveLabel = '正在打开页面
   }
 
   .u002-btn:hover .u002-txt {
-    color: #fffdf8;
+    color: #ffffff;
   }
 
   .u002-txt span {
@@ -129,15 +128,25 @@ const { href, label, doneLabel = '正在前往', liveLabel = '正在打开页面
 
   .u002-orb {
     position: relative;
-    width: 56px;
-    height: 56px;
+    width: 54px;
+    height: 54px;
     border-radius: 50%;
     display: grid;
     place-items: center;
-    color: #fffdf8;
+    background: #2346f0;
+    color: #ffffff;
     overflow: hidden;
     flex: none;
-    transition: translate 0.7s var(--ease-spring);
+    transition:
+      translate 0.7s var(--ease-spring),
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+
+  .u002-btn:hover .u002-orb,
+  .u002-btn:focus-visible .u002-orb {
+    background: #ffffff;
+    color: #2346f0;
   }
 
   .u002-orb svg {
@@ -206,17 +215,17 @@ const { href, label, doneLabel = '正在前往', liveLabel = '正在打开页面
 
   @media (max-width: 380px) {
     .u002-btn {
-      height: 68px;
-      padding-left: 24px;
+      height: 64px;
+      padding-left: 22px;
     }
 
     .u002-txt {
-      font-size: 17px;
+      font-size: 16px;
     }
 
     .u002-orb {
-      width: 50px;
-      height: 50px;
+      width: 48px;
+      height: 48px;
     }
   }
 </style>

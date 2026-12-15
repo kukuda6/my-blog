@@ -1,5 +1,4 @@
 ---
-// Lucian UX/UI Prompt #058 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#058
 import type { MarkdownHeading } from 'astro';
 
 interface Props {
@@ -16,7 +15,7 @@ const items = headings.filter((heading) => heading.depth === 2 || heading.depth 
     <nav class="toc" aria-label="文章目录" data-toc>
       <div class="toc-head">
         <div>
-          <p class="kicker">Contents</p>
+          <p class="kicker !text-accent">Outline</p>
           <p class="toc-title">目录</p>
         </div>
 
@@ -71,10 +70,10 @@ const items = headings.filter((heading) => heading.depth === 2 || heading.depth 
   .toc {
     position: sticky;
     top: 6.5rem;
-    padding: 1.2rem;
+    padding: 1.15rem;
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
-    background: color-mix(in srgb, var(--surface) 68%, transparent);
+    border-radius: 0.9rem;
+    background: color-mix(in srgb, var(--surface) 84%, transparent);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     box-shadow: var(--shadow-card);
@@ -88,10 +87,12 @@ const items = headings.filter((heading) => heading.depth === 2 || heading.depth 
   }
 
   .toc-title {
-    margin-top: 0.3rem;
-    font-family: var(--font-serif);
-    font-size: 1.35rem;
-    line-height: 1.2;
+    margin-top: 0.25rem;
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
   }
 
   .toc-ring {
@@ -240,8 +241,8 @@ const items = headings.filter((heading) => heading.depth === 2 || heading.depth 
   }
 
   .toc-list a.is-active {
-    color: var(--fg);
-    font-weight: 500;
+    color: var(--accent);
+    font-weight: 600;
     transform: translateX(2px);
   }
 

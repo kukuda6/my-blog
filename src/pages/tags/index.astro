@@ -16,20 +16,17 @@ const tags = collectTags(posts, notes);
     meta={`${tags.length} TAGS`}
   />
 
-  <ul class="mt-12 flex flex-wrap gap-x-10 gap-y-7" data-reveal>
+  <ul class="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
     {
-      tags.map(({ tag, count }) => (
+      tags.map(({ tag, count }, index) => (
         <li>
-          <a
-            href={`/tags/${encodeURIComponent(tag)}`}
-            class="group inline-flex items-baseline gap-2 no-underline"
-          >
-            <span class="font-serif text-[1.7rem] leading-none tracking-[-0.02em] text-fg transition-colors group-hover:text-accent sm:text-[2rem]">
-              #{tag}
+          <a href={`/tags/${encodeURIComponent(tag)}`} class="tag-card group">
+            <span class="font-mono text-[0.625rem] tracking-[0.08em] text-faint">
+              {String(index + 1).padStart(2, '0')}
             </span>
-            <sup class="font-mono text-[0.625rem] tracking-[0.04em] text-faint">
-              {String(count).padStart(2, '0')}
-            </sup>
+            <span class="tag-name">#{tag}</span>
+            <span class="tag-count">{String(count).padStart(2, '0')}</span>
+            <span class="tag-arrow" aria-hidden="true">→</span>
           </a>
         </li>
       ))
@@ -40,3 +37,68 @@ const tags = collectTags(posts, notes);
     标签来自文章和日志的 frontmatter。写新内容时随手加上，归档页和这里就会自动更新。
   </p>
 </BaseLayout>
+
+<style>
+  .tag-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: color-mix(in srgb, var(--surface) 65%, transparent);
+    text-decoration: none;
+    transition:
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      transform 0.3s var(--ease-out);
+  }
+
+  .tag-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
+    background: var(--surface);
+    transform: translateY(-2px);
+  }
+
+  .tag-name {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+    transition: color 0.25s ease;
+  }
+
+  .tag-card:hover .tag-name {
+    color: var(--accent);
+  }
+
+  .tag-count {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.625rem;
+    letter-spacing: 0.04em;
+    color: var(--faint);
+  }
+
+  .tag-arrow {
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--accent);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.25s ease, transform 0.3s var(--ease-out);
+  }
+
+  .tag-card:hover .tag-arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tag-card,
+    .tag-name,
+    .tag-arrow {
+      transition: none;
+    }
+  }
+</style>

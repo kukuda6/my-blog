@@ -3,48 +3,48 @@
 /* 深色模式由 html 上的 .dark 类控制（手动切换 + 跟随系统） */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---------- 配色：暖纸 + 铁锈红 ---------- */
+/* ---------- 配色：冷调工程纸 + 电光钴蓝 ---------- */
 :root {
-  --bg: #f6f2e9;
-  --bg-deep: #ede5d7;
-  --surface: #fffdf8;
-  --surface-2: #f0e9dc;
-  --fg: #191611;
-  --muted: #6c6356;
-  --faint: #8b8173;
-  --border: #e2d9c7;
-  --border-strong: #cabda6;
-  --accent: #a33f28;
-  --accent-2: #bf7a33;
-  --accent-soft: #f5e4d7;
-  --panel: #191611;
-  --panel-2: #221e18;
-  --panel-fg: #f5eee1;
-  --panel-muted: #b3a793;
-  --panel-border: #352e24;
-  --success: #4f7a52;
+  --bg: #f2f4f8;
+  --bg-deep: #e7ebf2;
+  --surface: #ffffff;
+  --surface-2: #edf0f6;
+  --fg: #0b1220;
+  --muted: #47536a;
+  --faint: #647084;
+  --border: #d8dfe9;
+  --border-strong: #b4bfd0;
+  --accent: #2346f0;
+  --accent-2: #f05a28;
+  --accent-soft: #e4e9ff;
+  --panel: #0b1220;
+  --panel-2: #121c31;
+  --panel-fg: #f1f5ff;
+  --panel-muted: #9aa9c6;
+  --panel-border: #22314c;
+  --success: #0f9d75;
   color-scheme: light;
 }
 
 .dark {
-  --bg: #11100e;
-  --bg-deep: #0b0a09;
-  --surface: #191713;
-  --surface-2: #211d18;
-  --fg: #f0e8da;
-  --muted: #a99e8c;
-  --faint: #756b5d;
-  --border: #2b2721;
-  --border-strong: #40392d;
-  --accent: #e28c64;
-  --accent-2: #ecb374;
-  --accent-soft: #332218;
-  --panel: #1c1812;
-  --panel-2: #242019;
-  --panel-fg: #f4ecde;
-  --panel-muted: #ada08b;
-  --panel-border: #352f25;
-  --success: #8fbc8b;
+  --bg: #070b12;
+  --bg-deep: #04070c;
+  --surface: #0d1420;
+  --surface-2: #141d2d;
+  --fg: #e9eef7;
+  --muted: #9aa7bd;
+  --faint: #74829a;
+  --border: #1c2739;
+  --border-strong: #2e3d56;
+  --accent: #7e97ff;
+  --accent-2: #ff8b5c;
+  --accent-soft: #17224a;
+  --panel: #0c1322;
+  --panel-2: #121b2e;
+  --panel-fg: #eef3ff;
+  --panel-muted: #94a3c0;
+  --panel-border: #22314c;
+  --success: #3ddc97;
   color-scheme: dark;
 }
 
@@ -68,27 +68,27 @@
   --color-panel-border: var(--panel-border);
   --color-success: var(--success);
 
-  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC",
-    system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* 标题：先取西文衬线，中文回退到思源宋体 / 宋体 */
-  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman",
-    "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", STSong, SimSun, serif;
-  --font-mono: "SFMono-Regular", ui-monospace, "Cascadia Code", Menlo, Consolas,
+  --font-sans: "Inter", "Segoe UI Variable Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans CJK SC", system-ui, -apple-system, sans-serif;
+  /* 新视觉里不再用衬线做标题；保留变量名，统一指向无衬线展示字体，避免遗漏的地方跳戏 */
+  --font-serif: "Inter", "Segoe UI Variable Display", "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", ui-monospace, Consolas,
     "Liberation Mono", monospace;
 
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05), 0 24px 48px -30px rgb(62 47 30 / 0.45);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.06), 0 36px 64px -30px rgb(62 47 30 / 0.55);
+  --shadow-card: 0 1px 2px rgb(11 18 32 / 0.04), 0 18px 40px -30px rgb(11 18 32 / 0.32);
+  --shadow-lift: 0 2px 4px rgb(11 18 32 / 0.05), 0 30px 60px -32px rgb(11 18 32 / 0.42);
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.45, 0.64, 1);
 }
 
-/* 小号、字距拉开的标签，用来做杂志式栏目名 */
+/* 小号、字距拉开的标签，用来做技术标注式的栏目名 */
 @utility kicker {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   line-height: 1.5;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--muted);
 }
@@ -102,11 +102,14 @@
 
   body {
     background-color: var(--bg);
-    /* 顶部一层很淡的暖色光晕，像纸面受光 */
+    /* 细网格 + 顶部冷色光晕：像一张铺开的工程图纸 */
     background-image:
-      radial-gradient(70rem 32rem at 50% -16%, rgb(163 63 40 / 0.07), transparent 70%),
-      radial-gradient(48rem 30rem at 100% 8%, rgb(191 122 51 / 0.05), transparent 70%);
-    background-repeat: no-repeat;
+      linear-gradient(to right, color-mix(in srgb, var(--fg) 4%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--fg) 4%, transparent) 1px, transparent 1px),
+      radial-gradient(64rem 34rem at 82% -16%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 68%),
+      radial-gradient(46rem 28rem at -6% 0%, color-mix(in srgb, var(--accent-2) 6%, transparent), transparent 62%);
+    background-size: 32px 32px, 32px 32px, auto, auto;
+    background-repeat: repeat, repeat, no-repeat, no-repeat;
     color: var(--fg);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -114,34 +117,13 @@
     transition: background-color 0.3s ease, color 0.3s ease;
   }
 
-  .dark body {
-    background-image:
-      radial-gradient(70rem 32rem at 50% -16%, rgb(226 140 100 / 0.08), transparent 70%),
-      radial-gradient(48rem 30rem at 100% 8%, rgb(236 179 116 / 0.04), transparent 70%);
-  }
-
-  /* 纸面颗粒：整站覆一层很淡的噪点，让大色块不那么“塑料” */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 80;
-    pointer-events: none;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-
-  .dark body::after {
-    opacity: 0.05;
-  }
-
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    letter-spacing: -0.01em;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -150,8 +132,8 @@
   }
 
   ::selection {
-    background-color: var(--accent-soft);
-    color: var(--accent);
+    background-color: var(--accent);
+    color: #ffffff;
   }
 
   :focus-visible {
@@ -166,7 +148,7 @@
   }
 }
 
-/* ---------- Lucian 元素共用底座（tokens 映射到本站主题） ---------- */
+/* ---------- 交互组件共用底座（tokens 映射到本站主题） ---------- */
 .ux,
 .ux *,
 .ux *::before,
@@ -187,12 +169,12 @@
   --ux-accent: var(--accent);
   --ux-accent-2: var(--accent-2);
   --ux-accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
-  --ux-accent-ink: #fffdf8;
+  --ux-accent-ink: #ffffff;
   --ux-mint: var(--success);
   --ux-glass: color-mix(in srgb, var(--surface) 60%, transparent);
   --ux-glass-line: color-mix(in srgb, var(--surface) 85%, transparent);
-  --ux-shadow: rgb(62 47 30 / 0.2);
-  --ux-shadow-strong: rgb(62 47 30 / 0.42);
+  --ux-shadow: rgb(11 18 32 / 0.2);
+  --ux-shadow-strong: rgb(11 18 32 / 0.42);
   --ux-grad: linear-gradient(120deg, var(--accent), var(--accent-2));
   --ux-ease: var(--ease-out);
   --ux-spring: var(--ease-spring);
@@ -237,7 +219,7 @@
 /* ---------- 通用 ---------- */
 .container-page {
   width: 100%;
-  max-width: 66rem;
+  max-width: 72rem;
   margin-inline: auto;
   padding-inline: 1.25rem;
 }
@@ -248,7 +230,7 @@
   }
 }
 
-/* 杂志式索引数字 */
+/* 标注式索引数字 */
 .index-num {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
@@ -257,7 +239,17 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* 文字下划线：默认像铅笔线，hover 时变成铁锈红 */
+/* 方块标记 */
+.mark {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 2px;
+  background: var(--accent);
+  flex: none;
+}
+
+/* 文字下划线：默认像铅笔线，hover 时变成钴蓝 */
 .link-quiet {
   color: var(--muted);
   text-decoration: underline;
@@ -275,10 +267,10 @@
 /* 入场动效由 IntersectionObserver 加 .is-visible（没有 JS 时直接可见） */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   transition:
-    opacity 0.7s var(--ease-out),
-    transform 0.8s var(--ease-out);
+    opacity 0.6s var(--ease-out),
+    transform 0.7s var(--ease-out);
   transition-delay: calc(var(--reveal-delay, 0) * 1ms);
 }
 
@@ -316,9 +308,9 @@ html.is-theme-changing::view-transition-new(root) {
 
 /* ---------- Markdown 正文 ---------- */
 .prose {
-  max-width: 66ch;
+  max-width: 68ch;
   font-size: 1.0625rem;
-  line-height: 1.95;
+  line-height: 1.9;
   color: var(--fg);
   overflow-wrap: break-word;
   counter-reset: prose-h2;
@@ -331,8 +323,7 @@ html.is-theme-changing::view-transition-new(root) {
 .prose h2,
 .prose h3,
 .prose h4 {
-  line-height: 1.45;
-  scroll-margin-top: 6.5rem;
+  line-height: 1.4;
 }
 
 .prose h2 {
@@ -344,17 +335,18 @@ html.is-theme-changing::view-transition-new(root) {
   margin-bottom: 0.9em;
   padding-top: 1.1em;
   border-top: 1px solid var(--border);
-  font-size: 1.75rem;
+  font-size: 1.65rem;
+  font-weight: 700;
 }
 
 .prose h2::before {
   content: counter(prose-h2, decimal-leading-zero);
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.14em;
   color: var(--accent);
-  transform: translateY(-0.25em);
+  transform: translateY(-0.2em);
 }
 
 /* 正文第一个标题不画顶线，避免和文章头部的分隔线叠成双线 */
@@ -367,24 +359,14 @@ html.is-theme-changing::view-transition-new(root) {
 .prose h3 {
   margin-top: 2.3em;
   margin-bottom: 0.6em;
-  font-size: 1.3125rem;
+  font-size: 1.25rem;
+  font-weight: 700;
 }
 
 .prose h4 {
   margin-top: 2em;
   margin-bottom: 0.5em;
   font-size: 1.0625rem;
-}
-
-/* 首段首字下沉，像杂志开篇 */
-.prose > p:first-of-type::first-letter {
-  float: left;
-  font-family: var(--font-serif);
-  font-size: 3.15em;
-  font-weight: 600;
-  line-height: 0.82;
-  padding: 0.08em 0.12em 0 0;
-  color: var(--accent);
 }
 
 .prose a {
@@ -428,27 +410,14 @@ html.is-theme-changing::view-transition-new(root) {
 .prose blockquote {
   position: relative;
   border: 0;
-  border-radius: 2px;
-  padding: 1.5em 1.6em 1.5em 3.5em;
-  background:
-    linear-gradient(180deg, var(--accent-soft), color-mix(in srgb, var(--accent-soft) 45%, transparent));
-  font-family: var(--font-serif);
-  font-size: 1.08em;
-  line-height: 1.8;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 0.6rem 0.6rem 0;
+  padding: 1.15em 1.4em;
+  background: var(--surface);
+  font-size: 1.02em;
+  line-height: 1.85;
   color: var(--fg);
-}
-
-.prose blockquote::before {
-  content: "\201C";
-  position: absolute;
-  left: 0.22em;
-  top: 0.05em;
-  font-family: var(--font-serif);
-  font-size: 4.2em;
-  line-height: 1;
-  color: var(--accent);
-  opacity: 0.5;
-  pointer-events: none;
+  box-shadow: var(--shadow-card);
 }
 
 .prose blockquote p {
@@ -465,7 +434,7 @@ html.is-theme-changing::view-transition-new(root) {
 
 .prose img {
   border: 1px solid var(--border);
-  border-radius: 0.6rem;
+  border-radius: 0.75rem;
   box-shadow: var(--shadow-card);
 }
 
@@ -503,7 +472,7 @@ html.is-theme-changing::view-transition-new(root) {
   position: relative;
   overflow-x: auto;
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: 0.85rem;
   padding: 3.35rem 1.25rem 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.875rem;
@@ -515,12 +484,11 @@ html.is-theme-changing::view-transition-new(root) {
   font-family: inherit;
 }
 
-/* Lucian UX/UI Prompt #008 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#008
-   代码块的语言标签与复制按钮（由 src/scripts/site.ts 动态插入） */
+/* 代码块的语言标签与复制按钮（由 src/scripts/site.ts 动态插入） */
 .code-label {
   position: absolute;
-  left: 0.9rem;
-  top: 0.85rem;
+  left: 0.95rem;
+  top: 0.95rem;
   z-index: 2;
   font-family: var(--font-mono);
   font-size: 0.5625rem;
@@ -543,18 +511,20 @@ html.is-theme-changing::view-transition-new(root) {
   padding: 0;
   border: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
   border-radius: 0.5rem;
-  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--muted);
   transition:
     background-color 0.3s var(--ease-out),
     color 0.3s var(--ease-out),
+    border-color 0.3s ease,
     transform 0.4s var(--ease-spring);
 }
 
 .code-copy:hover {
   background: var(--surface-2);
+  border-color: var(--border-strong);
   color: var(--fg);
 }
 
@@ -633,7 +603,7 @@ html.is-theme-changing::view-transition-new(root) {
   stroke-dashoffset: 0;
 }
 
-/* 复制成功时，一道光带扫过代码块（Lucian #008） */
+/* 复制成功时，一道光带扫过代码块 */
 .prose pre::after {
   content: "";
   position: absolute;
@@ -642,7 +612,7 @@ html.is-theme-changing::view-transition-new(root) {
   background: linear-gradient(
     100deg,
     transparent 20%,
-    color-mix(in srgb, var(--success) 28%, transparent) 50%,
+    color-mix(in srgb, var(--success) 24%, transparent) 50%,
     transparent 80%
   );
   transform: translateX(-110%);
@@ -718,13 +688,13 @@ mark {
 html:not(.dark) .astro-code,
 html:not(.dark) .astro-code span {
   color: var(--shiki-light);
-  background-color: #fbf8f1;
+  background-color: #f8faff;
 }
 
 html.dark .astro-code,
 html.dark .astro-code span {
   color: var(--shiki-dark);
-  background-color: #17140f;
+  background-color: #0a101c;
 }
 
 @media (prefers-reduced-motion: reduce) {

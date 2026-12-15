@@ -36,10 +36,10 @@ const suggestions = ['Astro', '深色模式', 'Tailwind', '内容集合', 'Git']
         placeholder="例如：深色模式、Astro、Git…"
         autocomplete="off"
         spellcheck="false"
-        class="min-w-0 flex-1 border-0 bg-transparent font-serif text-xl text-fg outline-none placeholder:text-faint sm:text-2xl"
+        class="min-w-0 flex-1 border-0 bg-transparent text-lg font-medium text-fg outline-none placeholder:text-faint sm:text-xl"
       />
 
-      <kbd class="hidden shrink-0 rounded-[0.3rem] bg-surface-2 px-1.5 py-1 font-mono text-[0.625rem] text-faint sm:block">
+      <kbd class="hidden shrink-0 rounded-md border border-border bg-surface-2 px-1.5 py-1 font-mono text-[0.625rem] text-faint sm:block">
         /
       </kbd>
     </div>
@@ -51,7 +51,7 @@ const suggestions = ['Astro', '深色模式', 'Tailwind', '内容集合', 'Git']
           <button
             type="button"
             data-search-suggestion={word}
-            class="rounded-full border border-border px-2.5 py-1 font-mono text-[0.625rem] tracking-[0.04em] text-muted transition-colors hover:border-accent/50 hover:bg-accent-soft hover:text-accent"
+            class="rounded-md border border-border bg-surface/60 px-2.5 py-1 font-mono text-[0.625rem] tracking-[0.04em] text-muted transition-colors hover:border-accent/50 hover:bg-accent-soft hover:text-accent"
           >
             {word}
           </button>
@@ -78,8 +78,9 @@ const suggestions = ['Astro', '深色模式', 'Tailwind', '内容集合', 'Git']
     gap: 0.85rem;
     padding: 0.95rem 1rem;
     border: 1px solid var(--border);
-    border-radius: 0.75rem;
+    border-radius: 0.85rem;
     background: var(--surface);
+    box-shadow: var(--shadow-card);
     transition:
       border-color 0.25s ease,
       box-shadow 0.3s ease;
@@ -153,7 +154,7 @@ const suggestions = ['Astro', '深色模式', 'Tailwind', '内容集合', 'Git']
 
       const title = document.createElement('h2');
       title.className =
-        'font-serif text-[1.2rem] leading-snug text-fg transition-colors group-hover:text-accent sm:text-[1.35rem]';
+        'text-[1.15rem] font-bold leading-snug text-fg transition-colors group-hover:text-accent sm:text-[1.3rem]';
       title.textContent = data.meta.title ?? data.url;
 
       const arrow = document.createElement('span');
@@ -183,10 +184,11 @@ const suggestions = ['Astro', '深色模式', 'Tailwind', '内容集合', 'Git']
 
     function emptyState(title: string, detail: string, code?: string) {
       const item = document.createElement('li');
-      item.className = 'mt-6 rounded-xl border border-dashed border-border-strong/70 px-6 py-10';
+      item.className =
+        'mt-6 rounded-xl border border-dashed border-border-strong/70 bg-surface/40 px-6 py-10';
 
       const heading = document.createElement('p');
-      heading.className = 'font-serif text-xl text-fg';
+      heading.className = 'text-lg font-bold text-fg';
       heading.textContent = title;
 
       const text = document.createElement('p');
@@ -198,7 +200,7 @@ const suggestions = ['Astro', '深色模式', 'Tailwind', '内容集合', 'Git']
       if (code) {
         const pre = document.createElement('code');
         pre.className =
-          'mt-4 inline-block rounded bg-surface-2 px-2 py-1 font-mono text-xs text-accent';
+          'mt-4 inline-block rounded-md border border-border bg-surface-2 px-2 py-1 font-mono text-xs text-accent';
         pre.textContent = code;
         item.append(pre);
       }

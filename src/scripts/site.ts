@@ -273,19 +273,6 @@ if (!window.__wblogUI) {
 
     const backTop = target?.closest<HTMLButtonElement>("[data-back-to-top]");
     if (backTop) {
-      const rocket = backTop.querySelector<SVGGElement>("[data-rocket]");
-      if (rocket && !reduceMotion.matches && rocket.animate) {
-        rocket.animate(
-          [
-            { transform: "none" },
-            { transform: "translateY(4px)", offset: 0.15 },
-            { transform: "translateY(-260px)" },
-          ],
-          { duration: 900, easing: "cubic-bezier(.6,0,.8,.4)" }
-        );
-      }
-      backTop.classList.add("is-flying");
-      window.setTimeout(() => backTop.classList.remove("is-flying"), 1100);
       scrollToTop();
       return;
     }

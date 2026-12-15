@@ -1,35 +1,36 @@
 ---
-// Lucian UX/UI Prompt #373 · MIT License (c) 2026 Seokwoooo · https://lucianlabs.dev/uxui-prompt/#373
 import ThemeToggle from './ThemeToggle.astro';
 import { NAV, SITE } from '../consts';
 
 const pathname = Astro.url.pathname;
 const isActive = (href: string) =>
   href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+const navItems = NAV.filter((item) => item.href !== '/search');
 ---
 
 <header data-site-header class="site-header sticky top-0 z-40">
   <div class="container-page flex h-[4.5rem] items-center justify-between gap-4">
-    <a href="/" class="brand group inline-flex items-center gap-3" aria-label={`${SITE.nickname} 首页`}>
-      <span class="font-serif text-[1.45rem] leading-none tracking-[-0.03em] text-fg transition-colors group-hover:text-accent">
-        {SITE.nickname}
+    <a href="/" class="brand group inline-flex items-center gap-2.5" aria-label={`${SITE.nickname} 首页`}>
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span class="flex flex-col leading-none">
+        <span class="font-sans text-[1rem] font-bold tracking-[-0.02em] text-fg transition-colors group-hover:text-accent">
+          {SITE.nickname}
+        </span>
+        <span class="kicker mt-1 hidden !text-[0.5625rem] !tracking-[0.2em] sm:block">Personal Blog</span>
       </span>
-      <span class="hidden h-4 w-px bg-border-strong sm:block" aria-hidden="true"></span>
-      <span class="kicker hidden !text-[0.625rem] sm:block">Personal Blog</span>
     </a>
 
-    <div class="flex items-center gap-2 sm:gap-3">
-      <nav class="hidden md:block" aria-label="主导航">
-        <ul class="flex items-center gap-4 text-[0.8125rem] lg:gap-6">
+    <div class="flex items-center gap-2 sm:gap-2.5">
+      <nav class="nav-pill hidden md:block" aria-label="主导航">
+        <ul class="flex items-center gap-0.5">
           {
-            NAV.filter((item) => item.href !== '/search').map((item, index) => (
+            navItems.map((item) => (
               <li>
                 <a
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   class:list={['nav-link', isActive(item.href) ? 'is-active' : '']}
                 >
-                  <span class="nav-index hidden lg:inline" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                   {item.label}
                 </a>
               </li>
@@ -41,7 +42,7 @@ const isActive = (href: string) =>
       <button
         type="button"
         data-open-palette
-        class="search-pill inline-flex h-10 items-center gap-2 rounded-full border border-border px-2.5 text-[0.8125rem] text-muted transition-colors hover:border-border-strong hover:text-fg sm:px-3"
+        class="search-pill inline-flex h-10 items-center gap-2 rounded-lg border border-border bg-surface/70 px-2.5 text-[0.8125rem] text-muted transition-colors hover:border-border-strong hover:text-fg sm:px-3"
         aria-label="打开站内搜索"
       >
         <svg
@@ -57,7 +58,12 @@ const isActive = (href: string) =>
           <path d="M16 16l4.5 4.5"></path>
         </svg>
         <span class="hidden lg:inline">搜索</span>
-        <kbd data-shortcut class="hidden rounded-[0.3rem] bg-surface-2 px-1.5 py-0.5 font-mono text-[0.625rem] tracking-wide text-muted lg:inline">Ctrl K</kbd>
+        <kbd
+          data-shortcut
+          class="hidden rounded-md border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[0.625rem] tracking-wide text-muted lg:inline"
+        >
+          Ctrl K
+        </kbd>
       </button>
 
       <ThemeToggle />
@@ -65,7 +71,7 @@ const isActive = (href: string) =>
       <button
         type="button"
         data-menu-toggle
-        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-border-strong hover:text-fg md:hidden"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-surface/70 text-muted transition-colors hover:border-border-strong hover:text-fg md:hidden"
         aria-label="打开导航菜单"
         aria-expanded="false"
         aria-controls="mobile-nav"
@@ -86,7 +92,7 @@ const isActive = (href: string) =>
   </div>
 
   <nav id="mobile-nav" class="mobile-nav hidden border-t border-border md:hidden" aria-label="移动端导航">
-    <ul class="container-page grid grid-cols-2 gap-x-4 gap-y-1 py-4 text-sm">
+    <ul class="container-page grid grid-cols-2 gap-2 py-4 text-sm">
       {
         NAV.map((item, index) => (
           <li>
@@ -94,16 +100,16 @@ const isActive = (href: string) =>
               href={item.href}
               aria-current={isActive(item.href) ? 'page' : undefined}
               class:list={[
-                'flex items-baseline gap-2.5 rounded-sm px-2 py-2.5 transition-colors',
+                'flex items-center justify-between rounded-lg border px-3 py-2.5 font-medium transition-colors',
                 isActive(item.href)
-                  ? 'bg-accent-soft text-accent'
-                  : 'text-muted hover:bg-surface-2 hover:text-fg',
+                  ? 'border-accent/40 bg-accent-soft text-accent'
+                  : 'border-transparent text-muted hover:bg-surface-2 hover:text-fg',
               ]}
             >
-              <span class="font-mono text-[0.625rem] tracking-[0.14em] opacity-60">
+              <span>{item.label}</span>
+              <span class="font-mono text-[0.5625rem] tracking-[0.12em] opacity-55">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              {item.label}
             </a>
           </li>
         ))
@@ -118,70 +124,71 @@ const isActive = (href: string) =>
 
 <style>
   .site-header {
-    background-color: color-mix(in srgb, var(--bg) 82%, transparent);
-    border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
-    backdrop-filter: blur(16px) saturate(1.2);
-    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    background-color: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+    backdrop-filter: blur(14px) saturate(1.3);
+    -webkit-backdrop-filter: blur(14px) saturate(1.3);
     transition: background-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   .site-header.is-scrolled {
     background-color: color-mix(in srgb, var(--bg) 92%, transparent);
-    box-shadow: 0 18px 32px -30px rgb(30 20 10 / 0.5);
+    box-shadow: 0 16px 32px -30px rgb(11 18 32 / 0.55);
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    background: var(--fg);
+    color: var(--bg);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 800;
+    line-height: 1;
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.4s var(--ease-spring);
+  }
+
+  .brand:hover .brand-mark {
+    background: var(--accent);
+    color: #ffffff;
+    transform: rotate(-6deg);
+  }
+
+  .nav-pill {
+    padding: 0.2rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--surface) 72%, transparent);
   }
 
   .nav-link {
-    position: relative;
     display: inline-flex;
-    align-items: baseline;
-    gap: 0.35em;
-    padding-block: 0.35rem;
+    align-items: center;
+    padding: 0.42rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.2;
     color: var(--muted);
-    transition: color 0.25s ease;
-  }
-
-  .nav-index {
-    font-family: var(--font-mono);
-    font-size: 0.5625rem;
-    letter-spacing: 0.06em;
-    opacity: 0.45;
-  }
-
-  /* Lucian #373-1：从左画入、向右退出的下划线 */
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -0.2rem;
-    height: 1.5px;
-    border-radius: 2px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: 100% 50%;
-    transition: transform 0.35s cubic-bezier(0.6, 0, 0.2, 1);
+    text-decoration: none;
+    transition: color 0.25s ease, background-color 0.25s ease;
   }
 
   .nav-link:hover {
     color: var(--fg);
-  }
-
-  .nav-link:hover::after,
-  .nav-link:focus-visible::after {
-    transform: scaleX(1);
-    transform-origin: 0 50%;
+    background: var(--surface-2);
   }
 
   .nav-link.is-active {
-    color: var(--fg);
-  }
-
-  .nav-link.is-active::after {
-    transform: scaleX(1);
+    color: var(--bg);
+    background: var(--fg);
   }
 
   .mobile-nav {
-    animation: mobile-nav-in 0.35s var(--ease-out);
+    animation: mobile-nav-in 0.32s var(--ease-out);
     background-color: var(--bg);
   }
 
@@ -193,7 +200,8 @@ const isActive = (href: string) =>
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .nav-link::after {
+    .brand-mark,
+    .nav-link {
       transition: none;
     }
 

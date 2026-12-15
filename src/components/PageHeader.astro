@@ -12,12 +12,18 @@ const { kicker, title, description, meta = 'W.W / 2026' } = Astro.props;
 <header class="border-b border-border pb-10 sm:pb-12" data-reveal data-pagefind-ignore>
   <div class="flex items-center justify-between gap-4">
     <p class="kicker flex items-center gap-2.5">
-      <span class="inline-block h-1.5 w-1.5 rotate-45 bg-accent" aria-hidden="true"></span>
+      <span class="mark" aria-hidden="true"></span>
       {kicker}
     </p>
     <p class="kicker hidden !text-[0.625rem] sm:block">{meta}</p>
   </div>
 
-  <h1 class="mt-4 text-[2.6rem] leading-[1.05] tracking-[-0.03em] sm:text-[3.6rem]">{title}</h1>
-  {description && <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">{description}</p>}
+  <h1 class="mt-5 text-[2.5rem] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-[3.4rem]">{title}</h1>
+  {
+    description && (
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-[1.0625rem]">
+        {description}
+      </p>
+    )
+  }
 </header>

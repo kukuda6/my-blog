@@ -23,18 +23,18 @@ const contacts = [
 <BaseLayout title="关于" description={`关于 ${SITE.nickname}：简介、技能和联系方式。`} searchable={false}>
   <header class="border-b border-border pb-10 sm:pb-12" data-reveal>
     <div class="flex items-center gap-3">
-      <span class="kicker flex items-center gap-2.5">
-        <span class="inline-block h-1.5 w-1.5 rotate-45 bg-accent" aria-hidden="true"></span>
+      <span class="kicker flex items-center gap-2.5 !text-accent">
+        <span class="mark" aria-hidden="true"></span>
         About · 关于
       </span>
       <span class="h-px flex-1 bg-border" aria-hidden="true"></span>
       <span class="kicker !text-[0.625rem]">W.W / 2026</span>
     </div>
 
-    <h1 class="mt-5 text-[2.6rem] leading-[1.05] tracking-[-0.035em] sm:text-[3.8rem]">
+    <h1 class="mt-5 text-[2.5rem] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-[3.4rem]">
       关于
     </h1>
-    <p class="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+    <p class="mt-4 max-w-2xl text-base leading-relaxed text-muted sm:text-[1.0625rem]">
       关于 {SITE.nickname}：一个正在学习前端开发的人，以及这个用 Astro 搭起来的小站。
     </p>
 
@@ -44,16 +44,16 @@ const contacts = [
       width={160}
       height={160}
       format="webp"
-      class="mt-8 h-20 w-20 rounded-full border border-border-strong object-cover lg:hidden"
+      class="mt-8 h-20 w-20 rounded-xl border border-border object-cover lg:hidden"
     />
   </header>
 
   <div class="mt-12 grid gap-14 lg:grid-cols-[minmax(0,1fr)_16rem] lg:gap-16">
     <div class="min-w-0 space-y-14">
       <section aria-labelledby="about-intro">
-        <div class="flex items-baseline gap-3">
-          <span class="index-num">01</span>
-          <h2 id="about-intro" class="text-[1.6rem]">简介</h2>
+        <div class="flex items-center gap-3">
+          <span class="index-num about-chip">01</span>
+          <h2 id="about-intro" class="text-[1.45rem] font-bold tracking-[-0.025em]">简介</h2>
         </div>
         <div class="prose mt-5">
           <p>
@@ -70,18 +70,18 @@ const contacts = [
       </section>
 
       <section aria-labelledby="about-skills">
-        <div class="flex items-baseline gap-3">
-          <span class="index-num">02</span>
-          <h2 id="about-skills" class="text-[1.6rem]">技能</h2>
+        <div class="flex items-center gap-3">
+          <span class="index-num about-chip">02</span>
+          <h2 id="about-skills" class="text-[1.45rem] font-bold tracking-[-0.025em]">技能</h2>
         </div>
-        <ul class="mt-6 grid gap-x-10 sm:grid-cols-2">
+        <ul class="mt-6 grid gap-3 sm:grid-cols-2">
           {
             skills.map((skill, index) => (
-              <li class="flex items-baseline gap-4 border-t border-border py-3.5">
-                <span class="font-mono text-[0.625rem] tracking-[0.1em] text-faint">
+              <li class="flex items-center gap-3 rounded-lg border border-border bg-surface/60 px-4 py-3 transition-colors hover:border-border-strong">
+                <span class="font-mono text-[0.625rem] tracking-[0.1em] text-accent">
                   {String(index + 1).padStart(2, '0')}
                 </span>
-                <span class="text-[0.9375rem] text-fg">{skill}</span>
+                <span class="text-[0.9375rem] font-medium text-fg">{skill}</span>
               </li>
             ))
           }
@@ -89,9 +89,9 @@ const contacts = [
       </section>
 
       <section aria-labelledby="about-contact">
-        <div class="flex items-baseline gap-3">
-          <span class="index-num">03</span>
-          <h2 id="about-contact" class="text-[1.6rem]">联系方式</h2>
+        <div class="flex items-center gap-3">
+          <span class="index-num about-chip">03</span>
+          <h2 id="about-contact" class="text-[1.45rem] font-bold tracking-[-0.025em]">联系方式</h2>
         </div>
         <dl class="mt-6 border-t border-border">
           {
@@ -124,10 +124,10 @@ const contacts = [
             width={640}
             height={640}
             format="webp"
-            class="aspect-[4/5] w-full object-cover"
+            class="aspect-[4/5] w-full rounded-lg object-cover"
           />
         </div>
-        <p class="mt-4 font-serif text-xl">{SITE.nickname}</p>
+        <p class="mt-4 text-xl font-bold tracking-[-0.02em]">{SITE.nickname}</p>
         <p class="kicker mt-1.5 !text-[0.5625rem]">Front-end learner</p>
         <p class="mt-4 border-t border-border pt-4 text-xs leading-relaxed text-faint">
           记录项目、学习与每天的进步。写给自己，也写给刚好路过的你。
@@ -141,17 +141,25 @@ const contacts = [
 </BaseLayout>
 
 <style>
+  .about-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 1.5rem;
+    padding: 0 0.4rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 0.35rem;
+    background: var(--accent-soft);
+    font-size: 0.625rem;
+  }
+
   .portrait-frame {
     padding: 0.5rem;
     border: 1px solid var(--border);
+    border-radius: 0.95rem;
     background: var(--surface);
-    box-shadow: 10px 10px 0 var(--accent-soft);
-    rotate: 1deg;
-    transition: rotate 0.6s var(--ease-spring);
-  }
-
-  .portrait-frame:hover {
-    rotate: 0deg;
+    box-shadow: var(--shadow-card);
   }
 
   .work-link {
@@ -171,7 +179,7 @@ const contacts = [
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .portrait-frame {
+    .work-link {
       transition: none;
     }
   }

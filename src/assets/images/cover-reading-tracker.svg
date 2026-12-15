@@ -1,13 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <rect width="800" height="450" fill="#F3EDE2" />
-  <rect x="120" y="90" width="180" height="270" rx="10" fill="#A8432C" />
-  <rect x="146" y="120" width="128" height="14" rx="7" fill="#E9C9B9" />
-  <rect x="146" y="150" width="96" height="12" rx="6" fill="#DDA58D" />
-  <rect x="330" y="90" width="180" height="270" rx="10" fill="#C07156" />
-  <rect x="356" y="120" width="128" height="14" rx="7" fill="#F0DCCF" />
-  <rect x="356" y="150" width="96" height="12" rx="6" fill="#E3D5C6" />
-  <rect x="540" y="90" width="180" height="270" rx="10" fill="#FFFDF9" stroke="#E3D5C6" stroke-width="2" />
-  <rect x="566" y="120" width="128" height="14" rx="7" fill="#E3D5C6" />
-  <rect x="566" y="150" width="96" height="12" rx="6" fill="#EDE4D7" />
-  <rect x="566" y="290" width="128" height="12" rx="6" fill="#EDE4D7" />
+  <rect width="800" height="450" fill="#E9EEF7" />
+  <g stroke="#D5DDEB" stroke-width="1">
+    <path d="M0 45h800M0 90h800M0 135h800M0 180h800M0 225h800M0 270h800M0 315h800M0 360h800M0 405h800" />
+    <path d="M50 0v450M100 0v450M150 0v450M200 0v450M250 0v450M300 0v450M350 0v450M400 0v450M450 0v450M500 0v450M550 0v450M600 0v450M650 0v450M700 0v450M750 0v450" />
+  </g>
+  <rect x="120" y="90" width="180" height="270" rx="10" fill="#2346F0" />
+  <rect x="146" y="120" width="128" height="14" rx="4" fill="#A9BAFF" />
+  <rect x="146" y="150" width="96" height="12" rx="4" fill="#7E97FF" />
+  <rect x="330" y="90" width="180" height="270" rx="10" fill="#0F9D75" />
+  <rect x="356" y="120" width="128" height="14" rx="4" fill="#A6E5D3" />
+  <rect x="356" y="150" width="96" height="12" rx="4" fill="#5BC8A9" />
+  <rect x="540" y="90" width="180" height="270" rx="10" fill="#FFFFFF" stroke="#C9D3E3" stroke-width="2" />
+  <rect x="566" y="120" width="128" height="14" rx="4" fill="#C7D1E2" />
+  <rect x="566" y="150" width="96" height="12" rx="4" fill="#DDE4EF" />
+  <rect x="566" y="290" width="128" height="12" rx="4" fill="#DDE4EF" />
+  <rect x="566" y="316" width="128" height="12" rx="4" fill="#F05A28" />
 </svg>
